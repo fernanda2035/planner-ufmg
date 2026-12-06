@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+# Documentos pessoais e mapas de oferta (uso restrito) nunca vão para o repositório
+*.pdf
+*.xlsx
+supabase/.temp

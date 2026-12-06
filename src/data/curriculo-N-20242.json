@@ -1,0 +1,2657 @@
+{
+ "curso": "Engenharia de Sistemas UFMG",
+ "versao": "N-20242",
+ "total_h": 3600,
+ "matricula_h": [
+  180,
+  420
+ ],
+ "optativas_total_h": 675,
+ "grupos": [
+  {
+   "id": 3,
+   "nome": "Obrigatórias",
+   "min_h": 2460,
+   "max_h": 2460
+  },
+  {
+   "id": 4,
+   "nome": "Estágio obrigatório",
+   "min_h": 165,
+   "max_h": 165
+  },
+  {
+   "id": 9,
+   "nome": "Atividades Complementares",
+   "min_h": 0,
+   "max_h": 180
+  },
+  {
+   "id": 10,
+   "nome": "Gestão, Empreend. e Inovação",
+   "min_h": 120,
+   "max_h": 120
+  },
+  {
+   "id": 11,
+   "nome": "Comunicação, Ling. e Narrativas",
+   "min_h": 60,
+   "max_h": 60
+  },
+  {
+   "id": 12,
+   "nome": "Liderança e Relac. Interpessoal",
+   "min_h": 60,
+   "max_h": 60
+  },
+  {
+   "id": 13,
+   "nome": "Responsab. Social e Extensão",
+   "min_h": 60,
+   "max_h": 60
+  },
+  {
+   "id": 14,
+   "nome": "Núcleo Geral",
+   "min_h": 120,
+   "max_h": 120
+  },
+  {
+   "id": 15,
+   "nome": "Núcleo Avançado",
+   "min_h": 0,
+   "max_h": 180
+  },
+  {
+   "id": 16,
+   "nome": "Formação Complementar Aberta",
+   "min_h": 300,
+   "max_h": 300
+  },
+  {
+   "id": 18,
+   "nome": "Optativas Gerais",
+   "min_h": 75,
+   "max_h": 255
+  }
+ ],
+ "disciplinas": [
+  {
+   "codigo": "DCC203",
+   "nome": "Programação e Desenvolvimento de Software I",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 1,
+   "prereqs": []
+  },
+  {
+   "codigo": "ELE630",
+   "nome": "Introdução a Engenharia de Sistemas",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 3,
+   "periodo": 1,
+   "prereqs": []
+  },
+  {
+   "codigo": "MAT001",
+   "nome": "Calculo Diferencial e Integral I",
+   "ch": 90,
+   "creditos": 6,
+   "grupo": 3,
+   "periodo": 1,
+   "prereqs": []
+  },
+  {
+   "codigo": "MAT038",
+   "nome": "Geometria Analitica e Algebra Linear",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 1,
+   "prereqs": []
+  },
+  {
+   "codigo": "QUI628",
+   "nome": "Química Geral e",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 1,
+   "prereqs": []
+  },
+  {
+   "codigo": "DCC204",
+   "nome": "Programação e Desenvolvimento de Software II",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 2,
+   "prereqs": [
+    "DCC203"
+   ]
+  },
+  {
+   "codigo": "DCC217",
+   "nome": "Matemática Discreta para Engenharia",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 2,
+   "prereqs": []
+  },
+  {
+   "codigo": "ELT124",
+   "nome": "Sistemas Digitais",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 2,
+   "prereqs": []
+  },
+  {
+   "codigo": "FIS065",
+   "nome": "Fundamentos de Mecanica",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 2,
+   "prereqs": []
+  },
+  {
+   "codigo": "MAT039",
+   "nome": "Cálculo Diferencial e Integral II",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 2,
+   "prereqs": [
+    "MAT001",
+    "MAT038"
+   ]
+  },
+  {
+   "codigo": "DCC205",
+   "nome": "Estruturas de Dados",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 3,
+   "prereqs": [
+    "DCC204"
+   ]
+  },
+  {
+   "codigo": "ELE064",
+   "nome": "Analise de Circuitos Eletricos I",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 3,
+   "periodo": 3,
+   "prereqs": [
+    "MAT001"
+   ]
+  },
+  {
+   "codigo": "ELT029",
+   "nome": "Laboratorio de Sistemas Digitais",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 3,
+   "periodo": 3,
+   "prereqs": [
+    "ELT124"
+   ]
+  },
+  {
+   "codigo": "EST773",
+   "nome": "Fundamentos de Estatística e Ciência de Dados",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 3,
+   "prereqs": [
+    "MAT001"
+   ]
+  },
+  {
+   "codigo": "FIS069",
+   "nome": "Fundamentos de Eletromagnetismo",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 3,
+   "prereqs": [
+    "FIS065",
+    "MAT039"
+   ]
+  },
+  {
+   "codigo": "MAT040",
+   "nome": "Equacoes Diferenciais C",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 3,
+   "prereqs": [
+    "MAT039"
+   ]
+  },
+  {
+   "codigo": "ELE065",
+   "nome": "Analise de Circuitos Eletricos II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 3,
+   "periodo": 4,
+   "prereqs": [
+    "MAT040",
+    "ELE064"
+   ]
+  },
+  {
+   "codigo": "ELE631",
+   "nome": "Análise, Proj. e Program. Orientados a Objetos",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 4,
+   "prereqs": [
+    "DCC204"
+   ]
+  },
+  {
+   "codigo": "ELE632",
+   "nome": "Processos e Métodos em Engenharia de Sistemas",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 4,
+   "prereqs": []
+  },
+  {
+   "codigo": "ESA019",
+   "nome": "Ciências do Ambiente",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 3,
+   "periodo": 4,
+   "prereqs": []
+  },
+  {
+   "codigo": "FIS086",
+   "nome": "Fundamentos de Oscilações,Ondas e Óptica",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 4,
+   "prereqs": [
+    "FIS069"
+   ]
+  },
+  {
+   "codigo": "MAT002",
+   "nome": "Calculo Diferencial e Integral III",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 4,
+   "prereqs": [
+    "MAT039"
+   ]
+  },
+  {
+   "codigo": "EEE048",
+   "nome": "Fundamentos de Inteligência Artificial",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 5,
+   "prereqs": []
+  },
+  {
+   "codigo": "ELE028",
+   "nome": "Laboratorio de Circuitos Eletricos I",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 3,
+   "periodo": 5,
+   "prereqs": [
+    "ELE064",
+    "FIS069"
+   ]
+  },
+  {
+   "codigo": "ELE082",
+   "nome": "Pesquisa Operacional",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 5,
+   "prereqs": [
+    "MAT040"
+   ]
+  },
+  {
+   "codigo": "ELT136",
+   "nome": "Fundamentos de Sistemas Dinâmicos e Controle",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 5,
+   "prereqs": [
+    "MAT040"
+   ]
+  },
+  {
+   "codigo": "EMT122",
+   "nome": "Introdução à Ciência dos Materiais",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 3,
+   "periodo": 5,
+   "prereqs": []
+  },
+  {
+   "codigo": "DCC011",
+   "nome": "Introdução a Banco de Dados",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 6,
+   "prereqs": [
+    "DCC204"
+   ]
+  },
+  {
+   "codigo": "ELE077",
+   "nome": "Otimizacao Nao Linear",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 3,
+   "periodo": 6,
+   "prereqs": [
+    "MAT040"
+   ]
+  },
+  {
+   "codigo": "ELT084",
+   "nome": "Dispositivos e Circ. Eletronicos Basicos",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 6,
+   "prereqs": [
+    "ELE065"
+   ]
+  },
+  {
+   "codigo": "ELT123",
+   "nome": "Arquitetura e Organização de Computadores",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 6,
+   "prereqs": [
+    "ELT124"
+   ]
+  },
+  {
+   "codigo": "EEE046",
+   "nome": "Sistemas a Eventos Discretos",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 7,
+   "prereqs": [
+    "ELT124"
+   ]
+  },
+  {
+   "codigo": "EEE049",
+   "nome": "Aprendizado de Máquina",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 7,
+   "prereqs": []
+  },
+  {
+   "codigo": "EEE050",
+   "nome": "Modelagem e Simulação Multifísica",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 7,
+   "prereqs": [
+    "MAT040",
+    "FIS152",
+    "FIS069"
+   ]
+  },
+  {
+   "codigo": "ELE088",
+   "nome": "Teoria da Decisao",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 3,
+   "periodo": 7,
+   "prereqs": []
+  },
+  {
+   "codigo": "ELE633",
+   "nome": "Laboratorio de Sistemas I",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 7,
+   "prereqs": [
+    "ELE631"
+   ]
+  },
+  {
+   "codigo": "ELT080",
+   "nome": "Lab.De Circuitos Eletronicos e Projetos",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 3,
+   "periodo": 7,
+   "prereqs": [
+    "ELT084"
+   ]
+  },
+  {
+   "codigo": "DCC218",
+   "nome": "Introdução a Sistemas Computacionais",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 8,
+   "prereqs": [
+    "DCC204"
+   ]
+  },
+  {
+   "codigo": "EEE017",
+   "nome": "Confiabilidade de Sistemas",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 8,
+   "prereqs": [
+    "EST773"
+   ]
+  },
+  {
+   "codigo": "ELE634",
+   "nome": "Laboratorio de Sistemas II",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 8,
+   "prereqs": [
+    "ELE633"
+   ]
+  },
+  {
+   "codigo": "EEE051",
+   "nome": "Laboratorio de Gerenciamento de Sistemas",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 9,
+   "prereqs": []
+  },
+  {
+   "codigo": "EEE052",
+   "nome": "Trabalho de Conclusao de Curso I",
+   "ch": 90,
+   "creditos": 6,
+   "grupo": 3,
+   "periodo": 10,
+   "prereqs": []
+  },
+  {
+   "codigo": "EEE053",
+   "nome": "Trabalho de Conclusao de Curso II",
+   "ch": 90,
+   "creditos": 6,
+   "grupo": 3,
+   "periodo": 11,
+   "prereqs": [
+    "EEE052"
+   ]
+  },
+  {
+   "codigo": "EEE054",
+   "nome": "Estagio Supervisionado em Engenharia de",
+   "ch": 165,
+   "creditos": 11,
+   "grupo": 4,
+   "periodo": 12,
+   "prereqs": []
+  },
+  {
+   "codigo": "CAD004",
+   "nome": "Administração da Produção",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": [
+    "CAD103"
+   ]
+  },
+  {
+   "codigo": "CAD048",
+   "nome": "Comportamento Humano Nas Organizacoes",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "CAD057",
+   "nome": "Logist.E Gerenc. de Cadeias Suprimento",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "CAD059",
+   "nome": "Empreendedorismo",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "CAD089",
+   "nome": "Gestao de Custos e Investimentos",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "CAD103",
+   "nome": "Administração TGA",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "CAD153",
+   "nome": "Administração de Custos",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": [
+    "CIC010"
+   ]
+  },
+  {
+   "codigo": "CAD163",
+   "nome": "Administração de Recursos Humanos",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "CAD167",
+   "nome": "Administração Financeira",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": [
+    "CIC010"
+   ]
+  },
+  {
+   "codigo": "CAD180",
+   "nome": "Planejamento e Controle Orcamentario",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": [
+    "CIC010"
+   ]
+  },
+  {
+   "codigo": "CAD189",
+   "nome": "Teoria da Administração",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "CIC010",
+   "nome": "Introdução à Contabilidade",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": [
+    "CAD103"
+   ]
+  },
+  {
+   "codigo": "CIC033",
+   "nome": "Etica Geral e Profissional",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "CIC049",
+   "nome": "Matematica Financeira",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": [
+    "MAT038"
+   ]
+  },
+  {
+   "codigo": "CIC058",
+   "nome": "Analise de Custos",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "CIC079",
+   "nome": "Governanca Corporativa",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "DCC024",
+   "nome": "Linguagens de Programacao",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "DCC205"
+   ]
+  },
+  {
+   "codigo": "DCC029",
+   "nome": "Processamentos Digital de Imagens",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "DCC204",
+    "ELT136"
+   ]
+  },
+  {
+   "codigo": "DCC041",
+   "nome": "Introdução à Robótica",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "DCC204",
+    "ELT136"
+   ]
+  },
+  {
+   "codigo": "DCC042",
+   "nome": "Robótica Móvel",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "DCC204",
+    "ELT136"
+   ]
+  },
+  {
+   "codigo": "DCC043",
+   "nome": "Visao Computacional",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "DCC204",
+    "ELT136"
+   ]
+  },
+  {
+   "codigo": "DCC055",
+   "nome": "Empreendimentos em Informática",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "DCC057",
+   "nome": "Mineracao de Dados",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "DCC129",
+   "nome": "Fundamentos da Teoria da Computação",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "DCC189",
+   "nome": "Armazéns de Dados",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "DCC192",
+   "nome": "Desenvolvimento de Jogos Digitais",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "DCC194",
+   "nome": "Interação Humano-Computador",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "DCC196",
+   "nome": "Modelagem de Processos de Negocio",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "DCC206",
+   "nome": "Algoritmos I",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "DCC205",
+    "DCC217"
+   ]
+  },
+  {
+   "codigo": "DCC207",
+   "nome": "Algoritmos II",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "DCC206"
+   ]
+  },
+  {
+   "codigo": "DCC212",
+   "nome": "Introdução à Ciência dos Dados",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "EST773",
+    "MAT001",
+    "DCC217"
+   ]
+  },
+  {
+   "codigo": "DCC636",
+   "nome": "Ética na Computação",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "DCC637",
+   "nome": "Computação e Sociedade",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "DCP021",
+   "nome": "Introdução a Teoria Democrática",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "DCP023",
+   "nome": "Estado Moderno e Capitalismo",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "DCP042",
+   "nome": "Politica,Economia e Sociedade no Brasil",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "DIT001",
+   "nome": "Direito e Legislacao",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ECN052",
+   "nome": "História do Pensamento Econômico",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ECN075",
+   "nome": "Economia para Engenharia",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ECN206",
+   "nome": "Economia e Sociedade",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ECN253",
+   "nome": "Introdução à Ciência Econômica",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ECN254",
+   "nome": "História do Sistema Econômico Internacional",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ECN255",
+   "nome": "História Econômica do Brasil B",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "EEE006",
+   "nome": "Tecnologia Dispositivos Semicondutores",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "ELT084",
+    "ELT123"
+   ]
+  },
+  {
+   "codigo": "EEE024",
+   "nome": "Fundamentos de Energia Alternativa",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "ELE638"
+   ]
+  },
+  {
+   "codigo": "EEE025",
+   "nome": "Instrumentação Biomédica",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "ELT084"
+   ]
+  },
+  {
+   "codigo": "EEE027",
+   "nome": "Projeto de Sistemas VLSI",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "ELT084",
+    "ELT123"
+   ]
+  },
+  {
+   "codigo": "EEE055",
+   "nome": "Projeto de Sistemas Embarcados",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "ELT084",
+    "ELT123"
+   ]
+  },
+  {
+   "codigo": "EEE056",
+   "nome": "Laboratório de Robótica Móvel",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "ELE041"
+   ]
+  },
+  {
+   "codigo": "EEE057",
+   "nome": "Laboratório de Empreendedorismo e Inovação",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "EES172",
+   "nome": "Segurança Contra Incêndios em Edifícios",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ELE001",
+   "nome": "Eletromagnetismo",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "MAT040",
+    "FIS069"
+   ]
+  },
+  {
+   "codigo": "ELE033",
+   "nome": "Circuitos Polifásicos e Magnéticos",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "ELE065",
+    "ELE001"
+   ]
+  },
+  {
+   "codigo": "ELE041",
+   "nome": "Manipuladores Robóticos",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "ELT136"
+   ]
+  },
+  {
+   "codigo": "ELE043",
+   "nome": "Compatibilidade Eletromagnética",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ELE045",
+   "nome": "Geração de Energia Elétrica",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ELE046",
+   "nome": "Qualidade da Energia Elétrica",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ELE049",
+   "nome": "Análise de Sistemas Elétricos Potência",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ELE051",
+   "nome": "Automação de Sistemas Elétricos Potência",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ELE055",
+   "nome": "Planejamento de Sist. Energia Elétrica",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ELE057",
+   "nome": "Superv.E Contr.De Sist.De Energ.Elétrica",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ELE059",
+   "nome": "Fundamentos de Engenharia Biomédica",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ELE061",
+   "nome": "Desenho Técnico",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ELE062",
+   "nome": "Distribuição de Energia Elétrica",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ELE164",
+   "nome": "Fundamentos e Aplicações de Sistemas Ópticos",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "FIS086",
+    "ELT084"
+   ]
+  },
+  {
+   "codigo": "ELE636",
+   "nome": "Veículos Elétricos e Híbridos",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "ELE638"
+   ]
+  },
+  {
+   "codigo": "ELE637",
+   "nome": "Pensamento Sistêmico em Engenharia",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ELE638",
+   "nome": "Conversores Eletromecânicos",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "ELE065",
+    "ELT136"
+   ]
+  },
+  {
+   "codigo": "ELE639",
+   "nome": "Processamento Digital de Sinais",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "ELT136"
+   ]
+  },
+  {
+   "codigo": "ELE640",
+   "nome": "Processamentos Digital de Imagens",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "ELT136"
+   ]
+  },
+  {
+   "codigo": "ELE641",
+   "nome": "Engenharia de Reabilitação e Tecnol. Assistivas",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ELT008",
+   "nome": "Informática Industrial",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "ELT124"
+   ]
+  },
+  {
+   "codigo": "ELT011",
+   "nome": "Sistemas Distribuídos para Automação",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "ELT127"
+   ]
+  },
+  {
+   "codigo": "ELT014",
+   "nome": "Laboratório de Controle e Automação I",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "ELT136"
+   ]
+  },
+  {
+   "codigo": "ELT016",
+   "nome": "Técnicas de Modelagem de Sist. Dinâmicos",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "ELT029"
+   ]
+  },
+  {
+   "codigo": "ELT058",
+   "nome": "Int.Ao Controle Estatístico de Processos",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "EST773"
+   ]
+  },
+  {
+   "codigo": "ELT065",
+   "nome": "Laboratório de Instrumentação",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "ELT128"
+   ]
+  },
+  {
+   "codigo": "ELT071",
+   "nome": "Domótica",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "ELT008"
+   ]
+  },
+  {
+   "codigo": "ELT127",
+   "nome": "Automação em Tempo Real",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "ELE631"
+   ]
+  },
+  {
+   "codigo": "ELT128",
+   "nome": "Instrumentação Industrial",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "ELT136"
+   ]
+  },
+  {
+   "codigo": "ELT135",
+   "nome": "Introdução ao Reconhecimento de Padrões",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "MAT040",
+    "EST773"
+   ]
+  },
+  {
+   "codigo": "ELT137",
+   "nome": "Programação de Sistemas Embarcados",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "ELT123"
+   ]
+  },
+  {
+   "codigo": "EMA058",
+   "nome": "Manutenção de Aeronaves II",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "EMA263"
+   ]
+  },
+  {
+   "codigo": "EMA062",
+   "nome": "Manutenção de Aeronaves I",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "EMA263"
+   ]
+  },
+  {
+   "codigo": "EMA083",
+   "nome": "Desenho Mecânico",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "EMA092",
+   "nome": "Metrologia",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "EST773"
+   ]
+  },
+  {
+   "codigo": "EMA243",
+   "nome": "Projeto de Sistemas Aeroespaciais",
+   "ch": 75,
+   "creditos": 5,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "EMA062",
+    "ELT136"
+   ]
+  },
+  {
+   "codigo": "EMA251",
+   "nome": "Mecânica Orbital",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "MAT040",
+    "FIS065"
+   ]
+  },
+  {
+   "codigo": "EMA263",
+   "nome": "Introdução à Engenharia Aeroespacial",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "EMC029",
+   "nome": "Seleção de Materiais",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "EMT122"
+   ]
+  },
+  {
+   "codigo": "EMN014",
+   "nome": "Noções de Mineração",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG101",
+   "nome": "Sem. de Etica e Legislação Profissional",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG110",
+   "nome": "Tópicos em Engenharia de Sistemas II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG115",
+   "nome": "Seminário em Gestão para Engenharia a",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG116",
+   "nome": "Seminário em Gestão para Engenharia B",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG117",
+   "nome": "Seminário em Gestão para Engenharia C",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG118",
+   "nome": "Seminário em Gestão para Engenharia D",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG119",
+   "nome": "Tópicos em Engenharia de Sistemas I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG120",
+   "nome": "Tópicos em Engenharia de Sistemas III",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG121",
+   "nome": "Tópicos em Engenharia de Sistemas IV",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG192",
+   "nome": "Tópicos em Formação Avançada I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 15,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG193",
+   "nome": "Tópicos em Formação Avançada II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 15,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG194",
+   "nome": "Tópicos em Formação Avançada III",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 15,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG195",
+   "nome": "Tópicos em Formação Avançada IV",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 15,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG201",
+   "nome": "Iniciação à Pesquisa I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG202",
+   "nome": "Iniciação à Pesquisa II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG203",
+   "nome": "Iniciação à Pesquisa III",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG204",
+   "nome": "Iniciação à Docência I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG205",
+   "nome": "Iniciação à Docência II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG206",
+   "nome": "Iniciação à Docência III",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG207",
+   "nome": "Monitoria Ou Tutoria I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG208",
+   "nome": "Monitoria Ou Tutoria II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG209",
+   "nome": "Monitoria Ou Tutoria III",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG210",
+   "nome": "Iniciação à Extensão I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG211",
+   "nome": "Iniciação à Extensão II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG212",
+   "nome": "Iniciação à Extensão III",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG213",
+   "nome": "Participação em Equipe de Competição I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 12,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG214",
+   "nome": "Participação em Equipe de Competição II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 12,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG215",
+   "nome": "Participação em Equipe de Competição III",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 12,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG216",
+   "nome": "Participação em Empresa Júnior I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG217",
+   "nome": "Participação em Empresa Júnior II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG218",
+   "nome": "Participação em Empresa Júnior III",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG219",
+   "nome": "Voluntariado Junto à Sociedade I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 13,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG220",
+   "nome": "Voluntariado Junto à Sociedade II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 13,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG221",
+   "nome": "Voluntariado Junto à Sociedade III",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 13,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG222",
+   "nome": "Publicação I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG223",
+   "nome": "Publicação II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG224",
+   "nome": "Publicação III",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG225",
+   "nome": "Participação em Evento Presencial I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG226",
+   "nome": "Participação em Evento Presencial II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG227",
+   "nome": "Participação em Evento Presencial III",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG228",
+   "nome": "Participação em Evento Presencial IV",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG229",
+   "nome": "Participação em Evento a Distância I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG230",
+   "nome": "Participação em Evento a Distância II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG233",
+   "nome": "Organização de Evento Interno I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 12,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG234",
+   "nome": "Organização de Evento Interno II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 12,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG235",
+   "nome": "Organização de Evento Interno III",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 12,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG236",
+   "nome": "Organização de Evento Interno IV",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 12,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG237",
+   "nome": "Organização de Evento Externo I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 12,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG238",
+   "nome": "Organização de Evento Externo II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 12,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG239",
+   "nome": "Organização de Evento Externo III",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 12,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG240",
+   "nome": "Organização de Evento Externo IV",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 12,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG241",
+   "nome": "Participação em Associação Estudantil I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 12,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG242",
+   "nome": "Participação em Associação Estudantil II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 12,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG243",
+   "nome": "Representação em Órgão Colegiado I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 12,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG244",
+   "nome": "Representação em Órgão Colegiado II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 12,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG245",
+   "nome": "Curso Complementar Presencial I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG246",
+   "nome": "Curso Complementar Presencial II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG247",
+   "nome": "Curso Complementar Presencial III",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG248",
+   "nome": "Curso Complementar Presencial IV",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG249",
+   "nome": "Curso Complementar a Distância I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG250",
+   "nome": "Curso Complementar a Distância II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG253",
+   "nome": "Projeto de Experiência Técnica Complementar I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG254",
+   "nome": "Projeto de Experiência Técnica Complementar II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG255",
+   "nome": "Vivência Profissional Complementar I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG256",
+   "nome": "Vivência Profissional Complementar II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG261",
+   "nome": "Estagio Não Obrigatório I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG262",
+   "nome": "Estagio Não Obrigatório II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 9,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG265",
+   "nome": "Atuação Coletiva I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 12,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG266",
+   "nome": "Atuação Coletiva II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 12,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG267",
+   "nome": "Atuação Coletiva de Extensão I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 12,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG268",
+   "nome": "Atuação Coletiva de Extensão II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 12,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG279",
+   "nome": "Atividades Especiais em Língua Estrangeira I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 11,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG280",
+   "nome": "Atividades Especiais em Língua Estrangeira II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 11,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG281",
+   "nome": "Atuação Coletiva III",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 12,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG282",
+   "nome": "Atuação Coletiva IV",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 12,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG283",
+   "nome": "Atuação Coletiva de Extensão III",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 12,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG284",
+   "nome": "Atuação Coletiva de Extensão IV",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 12,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG287",
+   "nome": "Atividades Especiais em Língua Estrangeira III",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 11,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG288",
+   "nome": "Atividades Especiais em Língua Estrangeira IV",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 11,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG289",
+   "nome": "Atividades Especiais em Humanidades I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG290",
+   "nome": "Atividades Especiais em Humanidades II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG291",
+   "nome": "Atividades Especiais em Humanidades III",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG292",
+   "nome": "Atividades Especiais em Humanidades IV",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG293",
+   "nome": "Participação em Eventos de Humanidades I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENU006",
+   "nome": "Fundamentos de Energia Nuclear",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "EPD043",
+   "nome": "Met. Técnicas de Desenvolv. do Produto",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "EPD117"
+   ]
+  },
+  {
+   "codigo": "EPD048",
+   "nome": "Tópicos em Gestão da Produção",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "EPD064",
+   "nome": "Tecnologia e Sociedade",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "EPD073",
+   "nome": "Projeto do Produto",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "EPD117"
+   ]
+  },
+  {
+   "codigo": "EPD080",
+   "nome": "Tópicos em Processos Discretos III",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "EPD116",
+   "nome": "Fundamentos de Engenharia de Produção",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "EPD117",
+   "nome": "Organização Industrial para Engenharia",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 10,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ESA021",
+   "nome": "Internato Acadêmico Transdisciplinar",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 13,
+   "periodo": null,
+   "prereqs": [
+    "ESA020"
+   ]
+  },
+  {
+   "codigo": "EST008",
+   "nome": "Pacotes Estatísticos",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "EST773",
+    "DCC203"
+   ]
+  },
+  {
+   "codigo": "EST011",
+   "nome": "Estatística Multivariada",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "EST035",
+    "MAT038"
+   ]
+  },
+  {
+   "codigo": "EST028",
+   "nome": "Probabilidade II",
+   "ch": 90,
+   "creditos": 6,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "MAT002",
+    "EST186"
+   ]
+  },
+  {
+   "codigo": "EST035",
+   "nome": "Análise de Regressão",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "EST773",
+    "MAT038"
+   ]
+  },
+  {
+   "codigo": "EST038",
+   "nome": "Métodos Estatísticos de Previsão",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "EST187"
+   ]
+  },
+  {
+   "codigo": "EST039",
+   "nome": "Processos Estocásticos",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "EST028"
+   ]
+  },
+  {
+   "codigo": "EST079",
+   "nome": "Modelos Lineares Generalizados",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "EST035",
+    "EST187"
+   ]
+  },
+  {
+   "codigo": "EST186",
+   "nome": "Probabilidade I",
+   "ch": 90,
+   "creditos": 6,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "EST773",
+    "MAT001"
+   ]
+  },
+  {
+   "codigo": "EST187",
+   "nome": "Inferência",
+   "ch": 90,
+   "creditos": 6,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "EST028"
+   ]
+  },
+  {
+   "codigo": "FIL028",
+   "nome": "Introdução a Filosofia: Ética",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "FIL029",
+   "nome": "Intr. a Filosofia:Fil da Cien e Epistem.",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "FIL030",
+   "nome": "Introdução a Filosofia: Estética",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "HIS039",
+   "nome": "Introdução a História da Cultura",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "INU011",
+   "nome": "Relações Internacionais e Meio Ambiente",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "LET223",
+   "nome": "Fundamentos de Libras",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 11,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "POP005",
+   "nome": "Introdução à Demografia",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "PSI601",
+   "nome": "Psicologia Social I",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "PSI612",
+   "nome": "Psicologia Social II",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": [
+    "PSI601"
+   ]
+  },
+  {
+   "codigo": "SOA048",
+   "nome": "Fundamentos de Analise Sociologica",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "SOA050",
+   "nome": "Modernidade e Mudanca Social",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "SOA168",
+   "nome": "Antropologia Cultural",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "UNI001",
+   "nome": "Inglês Instrumental I",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 11,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "FIS152",
+   "nome": "Fundamentos de Mecânica dos Fluidos e Termodinâmica",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 3,
+   "periodo": 6,
+   "prereqs": [
+    "FIS065",
+    "MAT001"
+   ]
+  },
+  {
+   "codigo": "ELE635",
+   "nome": "Laboratorio de Sistemas III",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 3,
+   "periodo": 9,
+   "prereqs": [
+    "ELT080",
+    "EEE046",
+    "ELT123",
+    "ELE634",
+    "ELT029"
+   ]
+  },
+  {
+   "codigo": "ECN252",
+   "nome": "Introdução às Relações Econômicas Internacionais",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ELT134",
+   "nome": "Laboratório de Arquitetura e Organização de Computadores",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 18,
+   "periodo": null,
+   "prereqs": [
+    "ELT123"
+   ]
+  },
+  {
+   "codigo": "ENG269",
+   "nome": "Atividades Especiais em Humanidades de Extensão I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 13,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG270",
+   "nome": "Atividades Especiais em Humanidades de Extensão II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 13,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG271",
+   "nome": "Atividades Especiais em Humanidades de Extensão III",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 13,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG272",
+   "nome": "Atividades Especiais em Humanidades de Extensão IV",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 13,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG277",
+   "nome": "Atividades Especiais em Comunicação e Expressão I",
+   "ch": 15,
+   "creditos": 1,
+   "grupo": 11,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG278",
+   "nome": "Atividades Especiais em Comunicação e Expressão II",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 11,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG285",
+   "nome": "Atividades Especiais em Comunicação e Expressão III",
+   "ch": 45,
+   "creditos": 3,
+   "grupo": 11,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ENG286",
+   "nome": "Atividades Especiais em Comunicação e Expressão IV",
+   "ch": 60,
+   "creditos": 4,
+   "grupo": 11,
+   "periodo": null,
+   "prereqs": []
+  },
+  {
+   "codigo": "ESA020",
+   "nome": "Responsabilidade Social no Exercício da Engenharia",
+   "ch": 30,
+   "creditos": 2,
+   "grupo": 14,
+   "periodo": null,
+   "prereqs": []
+  }
+ ]
+}
