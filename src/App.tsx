@@ -6,6 +6,7 @@ import {
 } from './domain/rules';
 import { applyHistory, newAttempt, normalize } from './domain/state';
 import { STATUS_LABEL, emptyState, type Attempt, type State, type Status } from './domain/types';
+import { buildIcs, semestersWithDates } from './domain/ics';
 import { calendarUrl, loadLocal, loadRemote, rotateToken, saveLocal, saveRemote, supabase } from './storage';
 
 type Tab = 'painel' | 'materias' | 'curriculo' | 'plano' | 'calendario';
@@ -74,6 +75,13 @@ export default function App() {
   );
 }
 
+/** Baixa um arquivo gerado no navegador (funciona rodando localmente). */
+function download(name: string, text: string, type: string) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const a = document.createElement('a'); a.href = url; a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 type P = { S: State; change: (fn: (d: State) => void) => void };
 
 function Account({ session }: { session: Session | null }) {
@@ -123,7 +131,7 @@ function Painel({ S, change }: P) {
               <input defaultValue={S.siga[s] ?? ''} inputMode="decimal" style={{ width: 90 }} onBlur={(e) => change((d) => { d.siga[s] = e.target.value; })} /></label>))}</div>
         </Card>
         <HistoryImport change={change} />
-        <BackupImport change={change} />
+        <BackupImport S={S} change={change} />
       </section>
     </div>
   );
@@ -158,12 +166,14 @@ function HistoryImport({ change }: Pick<P, 'change'>) {
   );
 }
 
-function BackupImport({ change }: Pick<P, 'change'>) {
+function BackupImport({ S, change }: P) {
   const [msg, setMsg] = useState('');
   return (
     <Card>
-      <b>Importar backup do protótipo</b>
-      <p className="sm mut">Arquivo planner-backup.json baixado no Painel do protótipo. Substitui os dados deste app.</p>
+      <b>Backup dos seus dados</b>
+      <p className="sm mut">Os dados ficam neste navegador. Baixe um backup de vez em quando e guarde no Drive.</p>
+      <button className="sm" onClick={() => download(`planner-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(S), 'application/json')}>Baixar backup</button>
+      <p className="sm mut">Importar (do protótipo ou de um backup) substitui os dados deste app:</p>
       <input type="file" accept="application/json,.json" onChange={async (e) => {
         const f = e.target.files?.[0]; if (!f) return;
         try {
@@ -265,14 +275,19 @@ function Calendario({ S, change, token, setToken, logged }: P & { token: string 
   const [copied, setCopied] = useState(false);
   return (
     <section className="stack" style={{ maxWidth: 720 }}>
-      <h2>Google Agenda por link</h2>
+      <h2>Google Agenda</h2>
       <p className="mut">Defina início e fim de cada semestre. O app gera o calendário com aulas, rotina e tarefas a cada alteração, e o Google atualiza sozinho pelo link.</p>
       <Card>{sems.map((s) => (
         <div key={s} className="row"><b style={{ width: 70 }}>{s}</b>
           <label className="row sm">Início <input type="date" defaultValue={S.cal[s]?.ini ?? ''} onChange={(e) => change((d) => { d.cal[s] = { ...d.cal[s], ini: e.target.value }; })} /></label>
           <label className="row sm">Fim <input type="date" defaultValue={S.cal[s]?.fim ?? ''} onChange={(e) => change((d) => { d.cal[s] = { ...d.cal[s], fim: e.target.value }; })} /></label>
           <span className="mut sm">{semItems(S, s).length} matérias</span></div>))}</Card>
-      {!supabase && <div className="alert warn">Configure o Supabase (arquivo .env) para ter o link de assinatura.</div>}
+      <Card>
+        <b>Arquivo para o Google Agenda</b>
+        <p className="sm mut">Gera um .ics com aulas, rotina e tarefas dos semestres com datas. No Google Agenda (computador): Configurações → Importar e exportar → Importar. Se mudar a grade, apague a agenda “UFMG” e importe de novo.</p>
+        <button className="pri sm" disabled={!semestersWithDates(S).length} onClick={() => download('ufmg.ics', buildIcs(S, semestersWithDates(S)), 'text/calendar')}>Baixar arquivo .ics</button>
+      </Card>
+      {!supabase && <p className="sm mut">O link de assinatura automática precisa de um servidor (Supabase, ver docs/DEPLOY.md). Rodando só no seu PC, use o arquivo acima.</p>}
       {supabase && !logged && <div className="alert warn">Entre com Google para gerar o seu link.</div>}
       {token && (
         <Card>
