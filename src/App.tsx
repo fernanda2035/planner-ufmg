@@ -2,15 +2,19 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { GROUPS, OPTIONAL_GROUPS, COURSES, isMandatory } from './domain/curriculum';
 import {
-  allSemesters, analyse, finalGrade, gradeStat, info, integration, isApproved, livesUsed, nsg, nsgOverall, project, semItems,
+  allSemesters, analyse, cursandoSem, finalGrade, simulateNsg, gradeStat, info, integration, isApproved, livesUsed, nsg, nsgOverall, project, semItems,
 } from './domain/rules';
 import { applyHistory, newAttempt, normalize } from './domain/state';
 import { STATUS_LABEL, emptyState, type Attempt, type State, type Status } from './domain/types';
-import { buildIcs, semestersWithDates } from './domain/ics';
+import { buildIcs, hasCalendarContent, semestersWithDates } from './domain/ics';
+import Grade from './Grade';
+import Rotina from './Rotina';
+import Concursos from './Concursos';
+import Futuro from './Futuro';
 import { calendarUrl, loadLocal, loadRemote, rotateToken, saveLocal, saveRemote, supabase } from './storage';
 
-type Tab = 'painel' | 'materias' | 'curriculo' | 'plano' | 'calendario';
-const TABS: [Tab, string][] = [['painel', 'Painel'], ['materias', 'Matérias'], ['curriculo', 'Currículo'], ['plano', 'Plano até formar'], ['calendario', 'Calendário']];
+type Tab = 'painel' | 'materias' | 'grade' | 'rotina' | 'curriculo' | 'plano' | 'concursos' | 'futuro' | 'calendario';
+const TABS: [Tab, string][] = [['painel', 'Painel'], ['materias', 'Matérias'], ['grade', 'Grade'], ['rotina', 'Rotina'], ['curriculo', 'Currículo'], ['plano', 'Plano até formar'], ['concursos', 'Concursos'], ['futuro', 'Futuro'], ['calendario', 'Calendário']];
 const fx = (v: number | null | undefined, d = 2) => (v == null ? '—' : v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }));
 const num = (v: string): number | '' => { const n = +v.replace(',', '.'); return v.trim() === '' || Number.isNaN(n) ? '' : n; };
 
@@ -67,8 +71,12 @@ export default function App() {
       <main>
         {tab === 'painel' && <Painel S={S} change={change} />}
         {tab === 'materias' && <Materias S={S} change={change} />}
+        {tab === 'grade' && <Grade S={S} change={change} />}
+        {tab === 'rotina' && <Rotina S={S} change={change} />}
         {tab === 'curriculo' && <Curriculo S={S} change={change} />}
         {tab === 'plano' && <Plano S={S} change={change} />}
+        {tab === 'concursos' && <Concursos S={S} change={change} />}
+        {tab === 'futuro' && <Futuro S={S} change={change} />}
         {tab === 'calendario' && <Calendario S={S} change={change} token={token} setToken={setToken} logged={!!session} />}
       </main>
     </>
@@ -129,10 +137,49 @@ function Painel({ S, change }: P) {
           <div className="kv">{sems.map((s) => (
             <label key={s} className="row between sm">{s}: app {fx(nsg(S, s))} · SIGA
               <input defaultValue={S.siga[s] ?? ''} inputMode="decimal" style={{ width: 90 }} onBlur={(e) => change((d) => { d.siga[s] = e.target.value; })} /></label>))}</div>
+          <div className="row">
+            <label className="row sm" key={'c' + S.cfg.corte}>NSG mínimo <input defaultValue={S.cfg.corte} inputMode="decimal" style={{ width: 70 }}
+              onBlur={(e) => { const v = num(e.target.value); change((d) => { d.cfg.corte = v === '' ? 50 : Math.min(100, Math.max(0, v)); }); }} /></label>
+            <label className="row sm" key={'v' + S.cfg.vidas}>Total de vidas <input defaultValue={S.cfg.vidas} inputMode="numeric" style={{ width: 60 }}
+              onBlur={(e) => { const v = num(e.target.value); change((d) => { d.cfg.vidas = v === '' ? 3 : Math.min(20, Math.max(0, Math.round(v))); }); }} /></label>
+          </div>
+          <p className="sm mut">Confira nas Normas Gerais de Graduação da UFMG.</p>
+          <Simulador S={S} change={change} />
         </Card>
         <HistoryImport change={change} />
         <BackupImport S={S} change={change} />
       </section>
+    </div>
+  );
+}
+
+/** Simulador do semestre em curso: NSG projetado e média necessária para ficar no corte. */
+function Simulador({ S, change }: P) {
+  const sem = cursandoSem(S);
+  if (!sem) return <p className="sm mut">Sem disciplinas cursando agora: o simulador aparece quando houver.</p>;
+  const r = simulateNsg(S, sem), left = Math.max(0, S.cfg.vidas - livesUsed(S).filter((s) => s !== sem).length);
+  const upd = (id: string, v: number | '') => change((d) => { const x = d.at.find((y) => y.id === id); if (x) x.prev = v; });
+  return (
+    <div className="stack sim">
+      <b>Simulador de {sem}</b>
+      {r.rows.map(({ a, ch, src, sug }) => (
+        <div key={a.id} className="sim-row">
+          <span><b>{a.c}</b> {info(a).t} <span className="mut sm">· {ch}h</span></span>
+          {a.st === 'cur'
+            ? <input key={a.id + String(a.prev ?? '')} aria-label={`Nota esperada em ${a.c}`} defaultValue={a.prev ?? ''} inputMode="decimal" style={{ width: 80 }}
+                placeholder={src === 'final' ? fx(finalGrade(a), 0) : sug != null ? fx(sug, 0) : 'nota'}
+                onBlur={(e) => { const v = num(e.target.value); upd(a.id, v === '' ? '' : Math.min(100, Math.max(0, v))); }} />
+            : <span className="sm">{fx(finalGrade(a), 0)} <span className="mut">lançada</span></span>}
+        </div>))}
+      <p className="sm mut">Nota esperada de 0 a 100. Vazio usa a nota final já lançada; a sugestão em cinza é a média atual das parciais.</p>
+      <div className="row between"><span>NSG projetado{r.missingCh ? ' (só com as notas preenchidas)' : ''}</span>
+        <b className="big" style={{ fontSize: 28, color: r.projected == null ? undefined : r.projected < r.corte ? 'var(--red-t)' : 'var(--grn-t)' }}>{fx(r.projected)}</b></div>
+      {r.need != null && !r.impossible && (r.need === 0
+        ? <div className="alert ok">Mesmo com 0 nas que faltam, o NSG fica em {r.corte} ou mais.</div>
+        : <div className="alert warn">Precisa de média <b>{fx(r.need, 1)}</b> nas {r.missingCh}h que faltam para ficar em {r.corte}.</div>)}
+      {r.impossible && <div className="alert">{r.need != null
+        ? `Nem com 100 nas ${r.missingCh}h que faltam o NSG chega a ${r.corte} (precisaria de ${fx(r.need, 1)}).`
+        : `Com essas notas o NSG fica abaixo de ${r.corte}.`} Isso consumiria uma vida: sobrariam {Math.max(0, left - 1)} de {S.cfg.vidas}.</div>}
     </div>
   );
 }
@@ -149,8 +196,9 @@ function HistoryImport({ change }: Pick<P, 'change'>) {
     <Card>
       <b>Atualizar com o histórico do SIGA</b>
       <p className="sm mut">O app lê só disciplinas, notas e NSG. Nenhum dado pessoal é guardado.</p>
-      <input type="file" accept="application/pdf" onChange={async (e) => {
+      <input type="file" accept="application/pdf" aria-label="Escolher o PDF do histórico" onChange={async (e) => {
         const f = e.target.files?.[0]; if (!f) return;
+        if (f.size > 25 * 1024 * 1024) { setMsg('Arquivo grande demais (máx. 25 MB).'); return; }
         setMsg('Lendo…');
         try {
           const { loadPdfJs } = await import('./pdf');
@@ -174,8 +222,9 @@ function BackupImport({ S, change }: P) {
       <p className="sm mut">Os dados ficam neste navegador. Baixe um backup de vez em quando e guarde no Drive.</p>
       <button className="sm" onClick={() => download(`planner-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(S), 'application/json')}>Baixar backup</button>
       <p className="sm mut">Importar (do protótipo ou de um backup) substitui os dados deste app:</p>
-      <input type="file" accept="application/json,.json" onChange={async (e) => {
+      <input type="file" accept="application/json,.json" aria-label="Escolher arquivo de backup" onChange={async (e) => {
         const f = e.target.files?.[0]; if (!f) return;
+        if (f.size > 10 * 1024 * 1024) { setMsg('Arquivo grande demais para um backup (máx. 10 MB).'); return; }
         try {
           const data = normalize(JSON.parse(await f.text()));
           if (!data.at.length) { setMsg('Esse arquivo não tem disciplinas.'); return; }
@@ -194,7 +243,7 @@ function Materias({ S, change }: P) {
   const items = S.at.filter((a) => a.sem === sem);
   return (
     <>
-      <div className="row between"><h2>Matérias de <select value={sem} onChange={(e) => setSem(e.target.value)}>{sems.map((s) => <option key={s}>{s}</option>)}</select></h2>
+      <div className="row between"><h2>Matérias de <select aria-label="Semestre" value={sem} onChange={(e) => setSem(e.target.value)}>{sems.map((s) => <option key={s}>{s}</option>)}</select></h2>
         <span className="chip">NSG <b>{fx(nsg(S, sem))}</b></span></div>
       <div className="sems">{items.map((a) => <MateriaCard key={a.id} a={a} change={change} />)}</div>
       {!items.length && <p className="mut">Nada neste semestre.</p>}
@@ -211,25 +260,25 @@ function MateriaCard({ a, change }: { a: Attempt; change: P['change'] }) {
     <div className="card stack">
       <div><b>{a.c}</b> {i.t}
         <div className="row"><span className="chip">{i.ch}h</span><span className="chip">{i.fora ? 'Fora do currículo' : GROUPS[i.g]?.nome}</span>
-          <select value={a.st} onChange={(e) => upd((x) => { x.st = e.target.value as Status; })}>{Object.entries(STATUS_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div></div>
+          <select aria-label={`Situação de ${a.c}`} value={a.st} onChange={(e) => upd((x) => { x.st = e.target.value as Status; })}>{Object.entries(STATUS_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div></div>
       <div><b className="sm">Presença</b>
-        <div className="row"><button className="sm" onClick={() => upd((x) => { x.falt = Math.max(0, x.falt - 1); })}>−</button><span><b>{a.falt}</b> faltas de {lim}</span><button className="sm" onClick={() => upd((x) => { x.falt += 1; })}>+</button></div></div>
+        <div className="row"><button className="sm" aria-label="Uma falta a menos" onClick={() => upd((x) => { x.falt = Math.max(0, x.falt - 1); })}>−</button><span><b>{a.falt}</b> faltas de {lim}</span><button className="sm" aria-label="Uma falta a mais" onClick={() => upd((x) => { x.falt += 1; })}>+</button></div></div>
       <div><b className="sm">Parciais</b>
         {a.av.map((x, k) => (
           <div className="av" key={k}>
-            <input defaultValue={x.nm} onBlur={(e) => upd((y) => { y.av[k].nm = e.target.value; })} />
-            <input defaultValue={x.v} placeholder="valor" inputMode="decimal" onBlur={(e) => upd((y) => { y.av[k].v = num(e.target.value); })} />
-            <input defaultValue={x.n} placeholder="nota" inputMode="decimal" onBlur={(e) => upd((y) => { y.av[k].n = num(e.target.value); })} />
-            <button className="x" onClick={() => upd((y) => { y.av.splice(k, 1); })}>✕</button>
+            <input aria-label="Nome da avaliação" defaultValue={x.nm} onBlur={(e) => upd((y) => { y.av[k].nm = e.target.value; })} />
+            <input aria-label={`Valor de ${x.nm}`} defaultValue={x.v} placeholder="valor" inputMode="decimal" onBlur={(e) => upd((y) => { y.av[k].v = num(e.target.value); })} />
+            <input aria-label={`Nota de ${x.nm}`} defaultValue={x.n} placeholder="nota" inputMode="decimal" onBlur={(e) => upd((y) => { y.av[k].n = num(e.target.value); })} />
+            <button className="x" aria-label={`Tirar ${x.nm}`} onClick={() => upd((y) => { y.av.splice(k, 1); })}>✕</button>
           </div>))}
         <button className="sm" onClick={() => upd((x) => { x.av.push({ nm: `Prova ${x.av.length + 1}`, v: '', n: '' }); })}>+ avaliação</button>
-        {g.pct != null && <p className="sm">Na escala de 100: <b style={{ color: g.pct >= 60 ? 'var(--grn)' : 'var(--red)' }}>{fx(g.pct, 1)}</b>{g.mode === 'pontos' && g.D !== 100 ? ` (avaliações somam ${g.D} pts; convertido para 100)` : ''}</p>}
+        {g.pct != null && <p className="sm">Na escala de 100: <b style={{ color: g.pct >= 60 ? 'var(--grn-t)' : 'var(--red-t)' }}>{fx(g.pct, 1)}</b>{g.mode === 'pontos' && g.D !== 100 ? ` (avaliações somam ${g.D} pts; convertido para 100)` : ''}</p>}
       </div>
       <label className="row sm">Nota final <input defaultValue={a.nota} placeholder={f != null ? String(f) : ''} inputMode="decimal" style={{ width: 80 }} onBlur={(e) => upd((x) => { x.nota = num(e.target.value); })} /></label>
       <div><b className="sm">Checklist</b>
         {a.it.map((x, k) => <label key={k} className="row sm"><input type="checkbox" checked={x.ok} onChange={(e) => upd((y) => { y.it[k].ok = e.target.checked; })} /><span className={x.ok ? 'done' : ''}>{x.t}</span>{x.d && <span className="mut">{x.d}</span>}</label>)}
         <form className="row" onSubmit={(e) => { e.preventDefault(); const fd = new FormData(e.currentTarget); const t = String(fd.get('t') || '').trim(); if (!t) return; upd((x) => { x.it.push({ t, d: String(fd.get('d') || ''), ok: false }); }); e.currentTarget.reset(); }}>
-          <input name="t" placeholder="Lista 3, VPL 5…" /><input name="d" type="date" /><button className="sm">+</button></form></div>
+          <input name="t" aria-label="Nova tarefa" placeholder="Lista 3, VPL 5…" /><input name="d" type="date" aria-label="Data da tarefa" /><button className="sm" aria-label="Adicionar tarefa">+</button></form></div>
     </div>
   );
 }
@@ -245,7 +294,7 @@ function Curriculo({ S, change }: P) {
           {list.map((c) => {
             const st = S.at.filter((a) => a.c === c.codigo).map((a) => STATUS_LABEL[a.st]).pop();
             return (<div className="prow" key={c.codigo}><div><b>{c.codigo}</b> {c.nome} <span className="mut sm">· {c.ch}h{c.prereqs.length ? ' · pede ' : ''}</span>
-              {c.prereqs.map((p) => <span key={p} className="sm" style={{ color: isApproved(S, p) ? 'var(--grn)' : 'var(--red)' }}>{p} </span>)}</div>
+              {c.prereqs.map((p) => <span key={p} className="sm" style={{ color: isApproved(S, p) ? 'var(--grn-t)' : 'var(--red-t)' }}>{p} </span>)}</div>
               <span className="sm">{st ?? <button className="sm" onClick={() => change((d) => { newAttempt(d, c.codigo, sem, 'pl'); })}>Planejar</button>}</span></div>);
           })}</div>))}
     </section>
@@ -284,8 +333,8 @@ function Calendario({ S, change, token, setToken, logged }: P & { token: string 
           <span className="mut sm">{semItems(S, s).length} matérias</span></div>))}</Card>
       <Card>
         <b>Arquivo para o Google Agenda</b>
-        <p className="sm mut">Gera um .ics com aulas, rotina e tarefas dos semestres com datas. No Google Agenda (computador): Configurações → Importar e exportar → Importar. Se mudar a grade, apague a agenda “UFMG” e importe de novo.</p>
-        <button className="pri sm" disabled={!semestersWithDates(S).length} onClick={() => download('ufmg.ics', buildIcs(S, semestersWithDates(S)), 'text/calendar')}>Baixar arquivo .ics</button>
+        <p className="sm mut">Gera um .ics com aulas, rotina e tarefas dos semestres com datas, e as datas dos concursos. No Google Agenda (computador): Configurações → Importar e exportar → Importar. Se mudar a grade, apague a agenda “UFMG” e importe de novo.</p>
+        <button className="pri sm" disabled={!hasCalendarContent(S)} onClick={() => download('ufmg.ics', buildIcs(S, semestersWithDates(S)), 'text/calendar')}>Baixar arquivo .ics</button>
       </Card>
       {!supabase && <p className="sm mut">O link de assinatura automática precisa de um servidor (Supabase, ver docs/DEPLOY.md). Rodando só no seu PC, use o arquivo acima.</p>}
       {supabase && !logged && <div className="alert warn">Entre com Google para gerar o seu link.</div>}

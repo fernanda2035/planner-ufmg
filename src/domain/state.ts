@@ -1,6 +1,6 @@
 import { COURSES } from './curriculum';
 import type { Hist } from './parsers/historico';
-import type { Attempt, State, Status } from './types';
+import type { Attempt, Futuro, State, Status } from './types';
 import { emptyState } from './types';
 
 export function newAttempt(S: State, c: string, sem: string, st: Status, extra: Partial<Attempt> = {}): Attempt {
@@ -33,5 +33,10 @@ export function normalize(raw: unknown): State {
   const base = emptyState();
   if (!raw || typeof raw !== 'object') return base;
   const s = raw as Partial<State>;
-  return { ...base, ...s, cfg: { ...base.cfg, ...(s.cfg || {}) }, at: s.at || [], rot: s.rot || [], cal: s.cal || {}, siga: s.siga || {} };
+  const fut = (s.fut || {}) as Partial<Futuro>;
+  return {
+    ...base, ...s, cfg: { ...base.cfg, ...(s.cfg || {}) }, at: s.at || [], rot: s.rot || [], cal: s.cal || {}, siga: s.siga || {},
+    conc: Array.isArray(s.conc) ? s.conc.map((c) => ({ ...c, notas: Array.isArray(c.notas) ? c.notas : [] })) : [],
+    fut: { ...base.fut, ...fut },
+  };
 }

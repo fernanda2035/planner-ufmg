@@ -12,13 +12,15 @@ if errorlevel 1 (
 
 if not exist node_modules (
   echo Primeira vez: instalando dependencias, pode levar alguns minutos...
-  call npm install
-  if errorlevel 1 ( echo Falhou o npm install. & pause & exit /b 1 )
+  rem npm ci instala exatamente as versões do package-lock.json (sem surpresas de atualização)
+  call npm ci
+  if errorlevel 1 ( echo Falhou o npm ci. & pause & exit /b 1 )
 )
 
 echo.
 echo Abrindo o Planner em http://localhost:5173
 echo Para fechar o app, feche esta janela.
 echo.
-call npm run dev
+rem Versão de produção: permite instalar o app e usar offline (porta fixa 5173).
+call npm run local
 pause

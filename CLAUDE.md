@@ -5,7 +5,9 @@ App pessoal de planejamento de curso e carreira para uma estudante de Engenharia
 Interface em português do Brasil, pensada para celular primeiro.
 
 ## Comandos
-- `npm run dev` — servidor local (http://localhost:5173)
+- `npm run dev` — servidor de desenvolvimento (http://localhost:5173), sem service worker
+- `npm run local` — build + preview na porta 5173 (o que o `iniciar.bat` usa; instalável e offline)
+- `npm run celular` — o mesmo, aberto na rede Wi-Fi (ver docs/CELULAR.md)
 - `npm test` — testes do domínio (Vitest). Rode sempre depois de mexer em `src/domain`.
 - `npm run typecheck` / `npm run build`
 

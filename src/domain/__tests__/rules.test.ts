@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { COURSES, GROUPS } from '../curriculum';
 import { buildIcs } from '../ics';
 import { parseHistLines } from '../parsers/historico';
-import { analyse, finalGrade, gradeStat, integration, livesUsed, nsg, nsgOverall, project, routineSlots } from '../rules';
+import { analyse, cursandoSem, finalGrade, gradeStat, integration, livesUsed, nsg, nsgOverall, project, routineSlots, simulateNsg } from '../rules';
 import { applyHistory, newAttempt } from '../state';
 import { emptyState } from '../types';
 
@@ -88,6 +88,13 @@ describe('grade e plano', () => {
     newAttempt(S, 'DIT001', '2027/1', 'pl', { h: [{ d: 1, i: '20:00', f: '21:40' }] });
     const r = analyse(S, '2027/1');
     expect(r.alerts.some(([k, t]) => k === 'err' && t.includes('Choque'))).toBe(true);
+    expect(r.alerts.some(([, t]) => t.includes('trajeto'))).toBe(false); // sobreposição não vira alerta de trajeto
+  });
+  it('avisa quando não dá tempo de ir de um campus a outro', () => {
+    const S = emptyState();
+    newAttempt(S, 'MAT001', '2027/1', 'pl', { h: [{ d: 2, i: '19:00', f: '20:40' }], campus: 'Pampulha' });
+    newAttempt(S, 'DIT001', '2027/1', 'pl', { h: [{ d: 2, i: '20:50', f: '22:30' }], campus: 'Centro' });
+    expect(analyse(S, '2027/1').alerts.some(([k, t]) => k === 'warn' && t.includes('tem 10 min'))).toBe(true);
   });
   it('projeta até a formatura sem deixar obrigatória de fora', () => {
     const S = emptyState();
@@ -110,5 +117,67 @@ describe('calendário', () => {
     expect(ics).toContain('DTSTART;TZID=America/Sao_Paulo:20270308T205500');
     expect(ics).toContain('RRULE:FREQ=WEEKLY;BYDAY=MO;UNTIL=20270710T235959Z');
     expect(ics).toContain('UID:2027-1-a1-0@planner-ufmg');
+  });
+});
+
+describe('simulador do NSG', () => {
+  // Notas fictícias.
+  it('projeta com todas as notas; trancada e aproveitamento ficam fora, infrequência entra', () => {
+    const S = emptyState();
+    newAttempt(S, 'MAT001', '2026/2', 'cur', { prev: 60 });             // 90h
+    newAttempt(S, 'DCC204', '2026/2', 'cur', { prev: 40 });             // 60h
+    newAttempt(S, 'FIS065', '2026/2', 'rf', { nota: 20 });              // 60h, entra
+    newAttempt(S, 'ELT124', '2026/2', 'tr');                            // fora
+    newAttempt(S, 'ENG282', '2026/2', 'ap');                            // aproveitamento sem nota, fora
+    const r = simulateNsg(S, '2026/2');
+    expect(r.rows.map((x) => x.a.c)).toEqual(['MAT001', 'DCC204', 'FIS065']);
+    expect(r.projected!.toFixed(2)).toBe('42.86');                     // (60·90 + 40·60 + 20·60) ÷ 210
+    expect(r.missingCh).toBe(0);
+    expect(r.need).toBeNull();
+    expect(r.impossible).toBe(true);                                    // abaixo de 50 sem nada a mudar
+    S.at.find((a) => a.c === 'DCC204')!.prev = 100;
+    expect(simulateNsg(S, '2026/2').impossible).toBe(false);            // (5400 + 6000 + 1200) ÷ 210 = 60
+  });
+
+  it('com nota faltando, calcula a média necessária e sugere a média das parciais', () => {
+    const S = emptyState();
+    newAttempt(S, 'MAT001', '2026/2', 'cur', { prev: 70 });
+    newAttempt(S, 'DCC204', '2026/2', 'cur', { av: [{ nm: 'P1', v: 30, n: 24 }, { nm: 'P2', v: 70, n: '' }] });
+    const r = simulateNsg(S, '2026/2');
+    expect(r.projected).toBe(70);
+    expect(r.missingCh).toBe(60);
+    expect(r.need).toBe(20);                                            // (50·150 − 70·90) ÷ 60
+    expect(r.rows[1]).toMatchObject({ val: null, src: null, sug: 80 });
+    expect(r.impossible).toBe(false);
+    S.cfg.corte = 60;
+    expect(simulateNsg(S, '2026/2').need).toBe(45);                     // (60·150 − 6300) ÷ 60
+    S.at[0].prev = 100;
+    expect(simulateNsg(S, '2026/2').need).toBe(0);                      // já garantido
+  });
+
+  it('avisa quando nem 100 nas restantes resolve', () => {
+    const S = emptyState();
+    newAttempt(S, 'MAT001', '2026/2', 'cur', { prev: 10 });
+    newAttempt(S, 'DCC204', '2026/2', 'cur');
+    const r = simulateNsg(S, '2026/2');
+    expect(r.need).toBe(110);                                           // (7500 − 900) ÷ 60
+    expect(r.impossible).toBe(true);
+  });
+
+  it('nota final já lançada conta; a esperada vence', () => {
+    const S = emptyState();
+    const a = newAttempt(S, 'MAT001', '2026/2', 'cur', { nota: 55 });
+    expect(simulateNsg(S, '2026/2').rows[0]).toMatchObject({ val: 55, src: 'final' });
+    a.prev = 80;
+    expect(simulateNsg(S, '2026/2').rows[0]).toMatchObject({ val: 80, src: 'prev' });
+  });
+
+  it('acha o semestre em curso mais recente', () => {
+    const S = emptyState();
+    expect(cursandoSem(S)).toBeNull();
+    newAttempt(S, 'MAT001', '2026/1', 'cur');
+    newAttempt(S, 'DCC204', '2026/2', 'cur');
+    newAttempt(S, 'DCC205', '2027/1', 'pl');
+    expect(cursandoSem(S)).toBe('2026/2');
   });
 });

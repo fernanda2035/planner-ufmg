@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
+    "local": "vite build && vite preview",
+    "celular": "vite build && vite preview --host",
     "test": "vitest run",
     "typecheck": "tsc -b --noEmit"
   },

@@ -48,6 +48,9 @@ export interface Attempt {
 }
 
 export type RoutineType = 'trab' | 'c99' | 'est' | 'pes' | 'out';
+export const ROUTINE_LABEL: Record<RoutineType, string> = {
+  trab: 'Trabalho', c99: 'Turno 99', est: 'Estudo', pes: 'Minhas coisas', out: 'Outro',
+};
 export interface RoutineBlock { id: string; n: string; t: RoutineType; d: Weekday[]; i: string; f: string; l?: string }
 
 export interface Settings {
@@ -59,6 +62,39 @@ export interface Settings {
 
 export interface SemesterCalendar { ini?: string; fim?: string; a?: boolean; r?: boolean; t?: boolean }
 
+// ---------- concursos ----------
+export type ConcursoStatus = 'aut' | 'ab' | 'insc' | 'prova' | 'res';
+export const CONCURSO_STATUS: Record<ConcursoStatus, string> = {
+  aut: 'Autorizado', ab: 'Edital aberto', insc: 'Inscrita', prova: 'Prova feita', res: 'Resultado',
+};
+/** Datas do concurso no formato AAAA-MM-DD. */
+export type ConcursoDateKey = 'insI' | 'insF' | 'isen' | 'prova' | 'res';
+export interface ConcursoScore { disc: string; n: number | ''; max: number | '' }
+export interface Concurso {
+  id: string;
+  org: string; cargo: string; area: string; banca: string; uf: string; nivel: string;
+  edital: string;               // link do edital (só http/https é mostrado como link)
+  alvo: boolean;                // false = treineira
+  st: ConcursoStatus;
+  insI?: string; insF?: string; isen?: string; prova?: string; res?: string;
+  notas: ConcursoScore[];
+  total: number | ''; corte: number | ''; pos: number | '';
+}
+
+// ---------- futuro ----------
+export interface PosRow { id: string; tipo: string; dur: string; custo: string; ded: string; peso: string; obs: string }
+export type TituloCat = 'ic' | 'art' | 'evt' | 'tcc' | 'out';
+export interface Titulo { id: string; t: string; cat: TituloCat; ok: boolean; pts: number | '' }
+export type Cefr = '' | 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
+export interface Intercambio { id: string; edital: string; pais: string; idioma: string; req: Cefr; prazo: string; link: string }
+export interface CheckItem { id: string; t: string; ok: boolean; d: string }
+export interface Futuro {
+  pos: PosRow[];
+  tit: Titulo[]; titConc: string; titMax: number | '';
+  inter: Intercambio[]; ingles: Cefr;
+  fump: CheckItem[]; cenex: CheckItem[];
+}
+
 export interface State {
   v: number; upd: number; seq: number;
   at: Attempt[];
@@ -66,6 +102,8 @@ export interface State {
   rot: RoutineBlock[];
   cal: Record<string, SemesterCalendar>;
   cfg: Settings;
+  conc: Concurso[];
+  fut: Futuro;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -75,5 +113,32 @@ export const DEFAULT_SETTINGS: Settings = {
 };
 
 export function emptyState(): State {
-  return { v: 1, upd: 0, seq: 0, at: [], siga: {}, rot: [], cal: {}, cfg: { ...DEFAULT_SETTINGS } };
+  return { v: 1, upd: 0, seq: 0, at: [], siga: {}, rot: [], cal: {}, cfg: { ...DEFAULT_SETTINGS }, conc: [], fut: defaultFuturo() };
+}
+
+/**
+ * Valores iniciais da aba Futuro. São EXEMPLOS editáveis, não números oficiais:
+ * prazos, custos e pontuações variam por instituição, programa e edital.
+ */
+export function defaultFuturo(): Futuro {
+  const pos = (id: string, tipo: string, dur: string, custo: string, ded: string, peso: string, obs: string): PosRow => ({ id, tipo, dur, custo, ded, peso, obs });
+  const ck = (id: string, t: string): CheckItem => ({ id, t, ok: false, d: '' });
+  return {
+    pos: [
+      pos('p1', 'Especialização', 'ex.: 12 a 18 meses', 'ex.: costuma ser paga', 'ex.: parcial (noite/fim de semana)', 'ex.: menor', 'Lato sensu. Confira se o edital aceita.'),
+      pos('p2', 'Mestrado acadêmico', 'ex.: 24 meses', 'ex.: gratuito em pública; pode ter bolsa', 'ex.: alta (bolsa pode exigir exclusividade)', 'ex.: médio', 'Stricto sensu, foco em pesquisa.'),
+      pos('p3', 'Mestrado profissional', 'ex.: 24 meses', 'ex.: varia; muitos são pagos', 'ex.: média (pensado para quem trabalha)', 'ex.: médio', 'Stricto sensu, foco aplicado.'),
+      pos('p4', 'Doutorado', 'ex.: 48 meses', 'ex.: gratuito em pública; pode ter bolsa', 'ex.: alta', 'ex.: maior', 'Geralmente depois do mestrado.'),
+    ],
+    tit: [
+      { id: 't1', t: 'Iniciação científica (1 ano)', cat: 'ic', ok: false, pts: '' },
+      { id: 't2', t: 'Artigo publicado', cat: 'art', ok: false, pts: '' },
+      { id: 't3', t: 'Apresentação em evento científico', cat: 'evt', ok: false, pts: '' },
+      { id: 't4', t: 'Tema de TCC em computação forense', cat: 'tcc', ok: false, pts: '' },
+    ],
+    titConc: '', titMax: '',
+    inter: [], ingles: '',
+    fump: [ck('f1', 'Conferir no site da FUMP o período de renovação'), ck('f2', 'Separar comprovantes de renda atualizados'), ck('f3', 'Comprovante de matrícula do semestre')],
+    cenex: [ck('x1', 'Conferir no site do Cenex as datas de rematrícula'), ck('x2', 'Verificar se há desconto para bolsista FUMP')],
+  };
 }

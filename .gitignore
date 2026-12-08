@@ -7,3 +7,7 @@ dist
 *.pdf
 *.xlsx
 supabase/.temp
+
+# Gerado pelo tsc -b
+*.tsbuildinfo
+docs/CONTEXTO-PESSOAL.md

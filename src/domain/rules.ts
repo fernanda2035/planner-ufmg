@@ -1,5 +1,5 @@
 import { COURSES, GROUPS, OPTIONAL_GROUPS, OPTATIVAS_TOTAL_H, isMandatory, unlocks } from './curriculum';
-import type { Attempt, Campus, Course, RoutineBlock, Slot, State, Status, Weekday } from './types';
+import { ROUTINE_LABEL, type Attempt, type Campus, type Course, type RoutineBlock, type RoutineType, type Slot, type State, type Status, type Weekday } from './types';
 
 export const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
@@ -179,6 +179,14 @@ export function routineSlots(rot: RoutineBlock[]): RoutineSlot[] {
   return r;
 }
 
+/** Aulas que caem em cima de blocos da rotina que não são de estudo. */
+export function routineConflicts(rot: RoutineBlock[], slots: ClassSlot[]): { a: Attempt; b: RoutineBlock; d: Weekday }[] {
+  const out: { a: Attempt; b: RoutineBlock; d: Weekday }[] = [];
+  const rs = routineSlots(rot);
+  for (const x of slots) for (const y of rs) if (x.d === y.d && x.i < y.f && y.i < x.f && y.b.t !== 'est') out.push({ a: x.a, b: y.b, d: x.d });
+  return out;
+}
+
 export type Alert = ['err' | 'warn', string];
 export interface Analysis { items: Attempt[]; slots: ClassSlot[]; ch: number; alerts: Alert[]; clash: Set<string> }
 
@@ -212,14 +220,11 @@ export function analyse(S: State, sem: string): Analysis {
     const ds = slots.filter((s) => s.d === d).sort((a, b) => a.i - b.i);
     for (let k = 1; k < ds.length; k++) {
       const gap = ds[k].i - ds[k - 1].f, t = travel(S, ds[k - 1].camp, ds[k].camp);
-      if (t > gap) alerts.push(['warn', `${DIAS[d]}: ${ds[k - 1].a.c} (${ds[k - 1].camp}) → ${ds[k].a.c} (${ds[k].camp}) tem ${gap} min, o trajeto leva ~${t} min.`]);
+      if (gap >= 0 && t > gap) alerts.push(['warn', `${DIAS[d]}: ${ds[k - 1].a.c} (${ds[k - 1].camp}) → ${ds[k].a.c} (${ds[k].camp}) tem ${gap} min, o trajeto leva ~${t} min.`]);
     }
   }
 
-  const rs = routineSlots(S.rot);
-  for (const x of slots) for (const y of rs) {
-    if (x.d === y.d && x.i < y.f && y.i < x.f && y.b.t !== 'est') alerts.push(['warn', `${DIAS[x.d]}: ${x.a.c} cai em cima de “${y.b.n}” (${y.b.i}–${y.b.f}).`]);
-  }
+  for (const { a, b, d } of routineConflicts(S.rot, slots)) alerts.push(['warn', `${DIAS[d]}: ${a.c} cai em cima de “${b.n}” (${b.i}–${b.f}).`]);
   for (const a of items) if (!(a.h || []).length) alerts.push(['warn', `${a.c}${a.tu ? ' ' + a.tu : ''} sem horário no mapa (pode ser EAD/semipresencial ou a definir).`]);
 
   return { items, slots, ch, alerts, clash };
@@ -280,12 +285,11 @@ export function weekLoad(S: State, sem: string) {
     for (let k = 1; k < ds.length; k++) desl += travel(S, ds[k - 1].camp, ds[k].camp);
   }
   desl /= 60;
-  const TIPO: Record<string, string> = { trab: 'Trabalho', c99: 'Turno 99', est: 'Estudo', pes: 'Minhas coisas', out: 'Outro' };
   let parts: [string, number][];
   if (S.rot.length) {
     const by: Record<string, number> = {};
     routineSlots(S.rot).forEach((x) => { by[x.b.t] = (by[x.b.t] || 0) + (x.f - x.i) / 60; });
-    parts = [['Sono', C.sono * 7], ...Object.entries(by).map(([t, h]) => [TIPO[t], h] as [string, number]), ['Aulas', aula], ['Deslocamento', desl]];
+    parts = [['Sono', C.sono * 7], ...Object.entries(by).map(([t, h]) => [ROUTINE_LABEL[t as RoutineType], h] as [string, number]), ['Aulas', aula], ['Deslocamento', desl]];
   } else {
     parts = [['Sono', C.sono * 7], ['Trabalho', C.trab * C.dias], ['Suas coisas', C.minhas * 7], ['Aulas', aula], ['Estudo extra', aula * C.estudo], ['Deslocamento', desl]];
   }
@@ -296,3 +300,61 @@ export function weekLoad(S: State, sem: string) {
 /** Campus provável pela sigla do departamento (Direito fica no Centro). */
 export const guessCampus = (code: string, demandingCourses = ''): Campus =>
   /^DI[NRPCT]/.test(code) && !/ENGENHARIA/.test(demandingCourses) ? 'Centro' : 'Pampulha';
+
+// ---------- simulador do NSG ----------
+/** Semestre mais recente com disciplinas "cursando", ou null. */
+export function cursandoSem(S: State): string | null {
+  const s = S.at.filter((a) => a.st === 'cur').map((a) => a.sem).sort(bySem);
+  return s.length ? s[s.length - 1] : null;
+}
+
+export interface SimRow {
+  a: Attempt; ch: number;
+  /** Nota usada na conta: esperada (prev), senão a final já lançada; null = falta. */
+  val: number | null; src: 'prev' | 'final' | null;
+  /** Sugestão para o campo vazio: média atual das parciais. */
+  sug: number | null;
+}
+export interface NsgSim {
+  rows: SimRow[];
+  /** NSG só com as disciplinas que já têm nota. */
+  projected: number | null;
+  corte: number;
+  /** CH das disciplinas ainda sem nota. */
+  missingCh: number;
+  /** Média mínima nas disciplinas sem nota para chegar ao corte (0 = já garantido); null se não falta nada. */
+  need: number | null;
+  /** Nem tirando 100 nas que faltam dá para chegar ao corte (ou, sem faltar nada, o NSG ficou abaixo). */
+  impossible: boolean;
+}
+
+/**
+ * Simula o NSG de um semestre com as mesmas regras do nsg():
+ * entram cursando, aprovadas e reprovadas (inclusive por infrequência) com nota;
+ * ficam de fora trancadas e aproveitamentos/registros sem nota.
+ */
+export function simulateNsg(S: State, sem: string): NsgSim {
+  const corte = S.cfg.corte ?? 50, rows: SimRow[] = [];
+  for (const a of S.at) {
+    if (a.sem !== sem) continue;
+    const ch = info(a).ch;
+    if (a.st === 'cur') {
+      const prev = filled(a.prev) ? +a.prev! : null, fin = finalGrade(a);
+      rows.push({ a, ch, val: prev ?? fin, src: prev != null ? 'prev' : fin != null ? 'final' : null, sug: gradeStat(a).pct });
+    } else if (['ap', 'rp', 'rf'].includes(a.st)) {
+      const fin = finalGrade(a);
+      if (fin != null) rows.push({ a, ch, val: fin, src: 'final', sug: null }); // sem nota = registro a posteriori, fora
+    }
+  }
+  const done = rows.filter((r) => r.val != null);
+  const pts = done.reduce((s, r) => s + r.val! * r.ch, 0), doneCh = done.reduce((s, r) => s + r.ch, 0);
+  const missingCh = rows.filter((r) => r.val == null).reduce((s, r) => s + r.ch, 0);
+  const projected = doneCh ? pts / doneCh : null;
+  let need: number | null = null, impossible = false;
+  if (missingCh) {
+    const raw = (corte * (doneCh + missingCh) - pts) / missingCh;
+    need = Math.max(0, raw);
+    impossible = raw > 100 + 1e-9;
+  } else impossible = projected != null && projected < corte - 1e-9;
+  return { rows, projected, corte, missingCh, need, impossible };
+}

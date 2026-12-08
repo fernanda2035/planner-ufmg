@@ -1,5 +1,5 @@
 import { createClient, type SupabaseClient, type Session } from '@supabase/supabase-js';
-import { buildIcs, semestersWithDates } from './domain/ics';
+import { buildIcs, hasCalendarContent, semestersWithDates } from './domain/ics';
 import { normalize } from './domain/state';
 import type { State } from './domain/types';
 
@@ -27,7 +27,7 @@ export async function loadRemote(session: Session): Promise<{ state: State | nul
 export async function saveRemote(session: Session, S: State): Promise<string | null> {
   if (!supabase) return null;
   let ics: string | null = null;
-  try { const sems = semestersWithDates(S); if (sems.length) ics = buildIcs(S, sems); } catch { ics = null; }
+  try { if (hasCalendarContent(S)) ics = buildIcs(S, semestersWithDates(S)); } catch { ics = null; }
   const { data, error } = await supabase.from('planner_state')
     .upsert({ user_id: session.user.id, state: S, ics, updated_at: new Date().toISOString() })
     .select('calendar_token').single();
