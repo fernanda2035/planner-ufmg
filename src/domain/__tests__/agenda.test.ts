@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addDays, agendaHash, googleEvents, semesterOn, semesterReady, weekLabel, weekStart, weekView } from '../agenda';
+import { addDays, agendaHash, classesUntil, googleEvents, semesterOn, semesterReady, weekLabel, weekStart, weekView } from '../agenda';
 import { saveRoutine } from '../routine';
 import { newAttempt } from '../state';
 import { emptyState } from '../types';
@@ -93,5 +93,15 @@ describe('agenda do semestre para o Google', () => {
     expect(agendaHash(googleEvents(S, '2027/1'))).toBe(a);
     S.at[0].h![0].i = '19:00';
     expect(agendaHash(googleEvents(S, '2027/1'))).not.toBe(a);
+  });
+});
+
+describe('até quando vão as aulas', () => {
+  it('conta as semanas que faltam até o fim do semestre', () => {
+    const S = base();
+    expect(classesUntil(S, '2027/1', '2027-07-10')).toEqual({ fim: '2027-07-10', weeks: 1, over: false }); // último dia
+    expect(classesUntil(S, '2027/1', '2027-07-01')).toEqual({ fim: '2027-07-10', weeks: 2, over: false });
+    expect(classesUntil(S, '2027/1', '2027-07-11')).toMatchObject({ weeks: 0, over: true });
+    expect(classesUntil(S, '2026/2', '2026-12-11')).toBeNull(); // sem datas
   });
 });

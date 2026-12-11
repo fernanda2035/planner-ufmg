@@ -1,14 +1,23 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 /**
  * Página inicial para quem não entrou. É PÚBLICA: nada de notas, nomes ou dados da conta aqui.
  */
 export default function Landing({ onLogin, error }: { onLogin: () => void; error?: ReactNode }) {
+  // Um botão de entrar por vez: o do cabeçalho só aparece quando o principal sai da tela.
+  const hero = useRef<HTMLDivElement>(null);
+  const [heroVisible, setHeroVisible] = useState(true);
+  useEffect(() => {
+    if (!hero.current || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(([e]) => setHeroVisible(e.isIntersecting));
+    io.observe(hero.current);
+    return () => io.disconnect();
+  }, []);
   return (
     <div className="lp">
       <header className="lp-top">
         <span className="lp-brand"><Logo /> Planner UFMG</span>
-        <button className="sm" onClick={onLogin}>Entrar</button>
+        <button className={'pri sm lp-top-btn' + (heroVisible ? ' off' : '')} onClick={onLogin} tabIndex={heroVisible ? -1 : 0} aria-hidden={heroVisible}>Entrar com Google</button>
       </header>
 
       <main className="lp-main">
@@ -18,7 +27,7 @@ export default function Landing({ onLogin, error }: { onLogin: () => void; error
             <p className="lp-kicker">Engenharia de Sistemas · UFMG</p>
             <h1>Seu curso, estação por estação.</h1>
             <p className="lp-lead">Notas, grade, rotina e o caminho até a formatura num só lugar. Feito para o celular, salvo na sua conta.</p>
-            <div className="row">
+            <div className="row" ref={hero}>
               <GoogleButton onClick={onLogin} />
             </div>
             <p className="sm mut">Grátis. Seus dados ficam só na sua conta.</p>
@@ -52,9 +61,6 @@ export default function Landing({ onLogin, error }: { onLogin: () => void; error
           <p className="mut">Os PDFs do SIGA são lidos no seu aparelho e não são enviados. Só você acessa os dados da sua conta. Não guardamos CPF, endereço nem documentos.</p>
         </section>
 
-        <div className="lp-cta">
-          <GoogleButton onClick={onLogin} />
-        </div>
       </main>
     </div>
   );

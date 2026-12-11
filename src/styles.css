@@ -57,7 +57,8 @@ input[type=radio]{min-height:0;width:20px;height:20px}
 .stack>b{display:block}
 /* Página inicial (sem login) */
 .lp{min-height:100vh;background:radial-gradient(1200px 500px at 85% -10%,color-mix(in srgb,var(--blue) 14%,transparent),transparent 70%)}
-.lp-top{display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);max-width:1180px;margin:0 auto}
+.lp-top{display:flex;justify-content:space-between;align-items:center;padding:12px max(4vw,16px,calc((100% - 1180px) / 2 + 4vw));position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);min-height:60px}
+.lp-top-btn{transition:opacity .2s}.lp-top-btn.off{opacity:0;pointer-events:none}
 .lp-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:18px}
 .lp-main{max-width:1180px;margin:0 auto;padding:8px max(4vw,16px) 72px;display:grid;gap:56px}
 .lp-hero{display:grid;gap:28px;align-items:center;padding-top:12px}
@@ -74,7 +75,7 @@ input[type=radio]{min-height:0;width:20px;height:20px}
 .lp-lbl{font-size:12px;fill:var(--mut);font-family:inherit}.lp-strong{fill:var(--ink);font-weight:800;font-size:13px}
 .lp-pulse{fill:color-mix(in srgb,var(--blue) 25%,transparent);transform-box:fill-box;transform-origin:center;animation:lp-pulse 2.2s ease-out infinite}
 @keyframes lp-pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
-@media(prefers-reduced-motion:reduce){.lp-pulse{animation:none}.lp-google{transition:none}}
+@media(prefers-reduced-motion:reduce){.lp-pulse{animation:none}.lp-google,.lp-top-btn{transition:none}}
 .lp-h2{margin-bottom:16px}
 .lp-feats{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 @media(min-width:600px){.lp-feats{grid-template-columns:1fr 1fr}}@media(min-width:960px){.lp-feats{grid-template-columns:repeat(3,1fr)}}
@@ -84,7 +85,6 @@ input[type=radio]{min-height:0;width:20px;height:20px}
 .lp-steps li{counter-increment:s;position:relative;padding:14px 16px 14px 60px;border-radius:14px;border:1px solid var(--line)}
 .lp-steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800}
 .lp-safe p{margin:0}.lp-safe{border-left:4px solid var(--grn)}
-.lp-cta{text-align:center}
 .boot{min-height:100vh;display:grid;place-items:center}
 /* Semana (Painel) e publicação no Google */
 .semana{margin-bottom:24px}.semana .week-wrap{background:var(--bg)}
@@ -97,3 +97,5 @@ input[type=radio]{min-height:0;width:20px;height:20px}
 .progress{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.progress i{display:block;height:100%;background:var(--blue);transition:width .2s}
 .wk-dn1{display:none}
 @media(max-width:520px){.semana{padding:12px}.semana .week-wrap{padding:8px 4px}.wk-dn{display:none}.wk-dn1{display:inline}.wk-today>b{padding:1px 5px}}
+.wk-fim{display:inline-block;margin-left:4px;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font-size:10px;line-height:16px;vertical-align:1px}
+@media(max-width:520px){.wk-fim{margin-left:2px;padding:0;width:7px;height:7px;font-size:0;vertical-align:2px}}

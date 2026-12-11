@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import WeekBoard, { Key, groupColor, type Blk } from './WeekBoard';
 import { ROUTINE_COLOR } from './Rotina';
-import { addDays, agendaHash, googleEvents, weekLabel, weekStart, weekView, weekdayOf, ymd } from './domain/agenda';
+import { addDays, agendaHash, classesUntil, googleEvents, weekLabel, weekStart, weekView, weekdayOf, ymd } from './domain/agenda';
 import { DIAS } from './domain/rules';
 import type { State, Weekday } from './domain/types';
 
@@ -15,7 +15,13 @@ export default function Semana({ S }: { S: State }) {
   const go = (n: number) => setMonday((m) => addDays(m, 7 * n));
   const touch = useRef<number | null>(null);
 
-  const labels = Object.fromEntries(W.dates.map((d) => [weekdayOf(d), <><span className="wk-dn">{DIAS[weekdayOf(d)]}</span><span className="wk-dn1" aria-hidden="true">{DIAS[weekdayOf(d)][0]}</span> <span className="wk-date">{+d.slice(8)}</span></>]));
+  // Semestre desta semana e até quando vão as aulas.
+  const sem = W.sems[0];
+  const until = sem ? classesUntil(S, sem, today) : null;
+  const labels = Object.fromEntries(W.dates.map((d) => [weekdayOf(d), <>
+    <span className="wk-dn">{DIAS[weekdayOf(d)]}</span><span className="wk-dn1" aria-hidden="true">{DIAS[weekdayOf(d)][0]}</span> <span className="wk-date">{+d.slice(8)}</span>
+    {until && d === until.fim && <span className="wk-fim" title="Último dia de aula">fim</span>}
+  </>]));
   const hi = W.dates.includes(today) ? weekdayOf(today) : undefined;
   const rot = W.timed.filter((x) => x.src === 'rotina');
   const blocks: Blk[] = W.timed.map((x): Blk => x.src === 'aula'
@@ -24,7 +30,6 @@ export default function Semana({ S }: { S: State }) {
     : { key: x.key, d: x.d, i: x.i, f: x.f, label: x.label, sub: x.sub, title: x.title, kind: 'soft', color: ROUTINE_COLOR[x.rt!] });
 
   // Situação no Google do semestre desta semana.
-  const sem = W.sems[0];
   const pub = sem ? S.cal[sem]?.pub : undefined;
   const changed = !!pub && agendaHash(googleEvents(S, sem)) !== pub.h;
 
@@ -40,6 +45,7 @@ export default function Semana({ S }: { S: State }) {
         <div>
           <h2 id="semana-t">{W.dates.includes(today) ? 'Esta semana' : 'Semana'}</h2>
           <p className="sm mut" style={{ margin: 0 }} aria-live="polite">{weekLabel(monday)}{sem ? ` · ${sem}` : ' · férias'}</p>
+          {until && <p className="sm" style={{ margin: '2px 0 0' }}><b>{until.over ? `Aulas de ${sem} terminaram em ${br(until.fim)}` : `Aulas até ${DIAS[weekdayOf(until.fim)].toLowerCase()}., ${br(until.fim)}`}</b>{!until.over && <span className="mut"> · {until.weeks === 1 ? 'última semana' : `faltam ${until.weeks} semanas`}</span>}</p>}
         </div>
         <div className="row">
           <button className="sm" onClick={() => go(-1)} aria-label="Semana anterior">‹</button>
@@ -68,3 +74,5 @@ export default function Semana({ S }: { S: State }) {
     </section>
   );
 }
+
+const br = (d: string) => d.split('-').reverse().join('/');

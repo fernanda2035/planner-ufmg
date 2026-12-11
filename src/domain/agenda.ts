@@ -142,3 +142,11 @@ export function agendaCount(S: State, sem: string) {
   const rec = ev.filter((e) => e.recurrence).length;
   return { total: ev.length, semanais: rec, dias: ev.length - rec };
 }
+
+/** Até quando vão as aulas do semestre, visto de `today`. null se o semestre não tem fim definido. */
+export function classesUntil(S: State, sem: string, today: string): { fim: string; weeks: number; over: boolean } | null {
+  const fim = S.cal[sem]?.fim;
+  if (!fim) return null;
+  const days = Math.round((parse(fim).getTime() - parse(today).getTime()) / 86400000);
+  return { fim, weeks: days < 0 ? 0 : Math.ceil((days + 1) / 7), over: days < 0 };
+}
