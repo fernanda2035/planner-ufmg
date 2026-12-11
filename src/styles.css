@@ -55,3 +55,45 @@ input[type=radio]{min-height:0;width:20px;height:20px}
 .chart{width:100%;height:auto;display:block}.chart text{font-size:12px;fill:var(--mut)}.chart .grid{stroke:var(--line);stroke-width:1}
 .tbl{border-collapse:collapse;margin-top:8px;width:100%;display:block;overflow-x:auto}.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;white-space:nowrap}
 .stack>b{display:block}
+/* Página inicial (sem login) */
+.lp{min-height:100vh;background:radial-gradient(1200px 500px at 85% -10%,color-mix(in srgb,var(--blue) 14%,transparent),transparent 70%)}
+.lp-top{display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);max-width:1180px;margin:0 auto}
+.lp-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:18px}
+.lp-main{max-width:1180px;margin:0 auto;padding:8px max(4vw,16px) 72px;display:grid;gap:56px}
+.lp-hero{display:grid;gap:28px;align-items:center;padding-top:12px}
+@media(min-width:880px){.lp-hero{grid-template-columns:1.05fr 1fr;padding-top:40px}}
+.lp-copy>*+*{margin-top:16px}
+.lp-kicker{margin:0;font-weight:600;color:var(--blue);font-size:14px;letter-spacing:.02em}
+.lp h1{font-size:clamp(34px,7vw,60px);letter-spacing:-.02em}
+.lp-lead{font-size:clamp(17px,2.2vw,20px);color:var(--mut);max-width:36ch}
+.lp-google{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:12px;background:var(--blue);border-color:var(--blue);color:#fff;font-size:17px;box-shadow:0 6px 20px color-mix(in srgb,var(--blue) 35%,transparent);transition:transform .15s,box-shadow .15s}
+.lp-google svg{background:#fff;border-radius:50%;padding:3px;width:26px;height:26px}
+.lp-google:hover{transform:translateY(-1px);box-shadow:0 10px 26px color-mix(in srgb,var(--blue) 45%,transparent)}
+.lp-metro{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(12px,3vw,28px)}
+.lp-metro svg{width:100%;height:auto;display:block}
+.lp-lbl{font-size:12px;fill:var(--mut);font-family:inherit}.lp-strong{fill:var(--ink);font-weight:800;font-size:13px}
+.lp-pulse{fill:color-mix(in srgb,var(--blue) 25%,transparent);transform-box:fill-box;transform-origin:center;animation:lp-pulse 2.2s ease-out infinite}
+@keyframes lp-pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.lp-pulse{animation:none}.lp-google{transition:none}}
+.lp-h2{margin-bottom:16px}
+.lp-feats{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+@media(min-width:600px){.lp-feats{grid-template-columns:1fr 1fr}}@media(min-width:960px){.lp-feats{grid-template-columns:repeat(3,1fr)}}
+.lp-feats h3{margin-top:10px}.lp-feats p{margin:6px 0 0}
+.lp-steps ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+@media(min-width:760px){.lp-steps ol{grid-template-columns:repeat(3,1fr)}}
+.lp-steps li{counter-increment:s;position:relative;padding:14px 16px 14px 60px;border-radius:14px;border:1px solid var(--line)}
+.lp-steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800}
+.lp-safe p{margin:0}.lp-safe{border-left:4px solid var(--grn)}
+.lp-cta{text-align:center}
+.boot{min-height:100vh;display:grid;place-items:center}
+/* Semana (Painel) e publicação no Google */
+.semana{margin-bottom:24px}.semana .week-wrap{background:var(--bg)}
+.semana h2{font-size:20px}
+.wk-today>b{background:var(--blue);color:#fff;border-radius:99px;padding:1px 8px}
+.wk-date{font-weight:400}
+.chip-ok{border-color:var(--grn);color:var(--grn-t)}.chip-warn{border-color:var(--amb);background:color-mix(in srgb,var(--amb) 18%,var(--bg))}
+.semana-dia{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px}
+.semana-dia li{display:flex;gap:8px;align-items:center}
+.progress{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.progress i{display:block;height:100%;background:var(--blue);transition:width .2s}
+.wk-dn1{display:none}
+@media(max-width:520px){.semana{padding:12px}.semana .week-wrap{padding:8px 4px}.wk-dn{display:none}.wk-dn1{display:inline}.wk-today>b{padding:1px 5px}}

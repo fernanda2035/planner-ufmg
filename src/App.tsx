@@ -7,21 +7,34 @@ import {
 import { applyHistory, newAttempt, normalize } from './domain/state';
 import { STATUS_LABEL, emptyState, type Attempt, type State, type Status } from './domain/types';
 import { buildIcs, hasCalendarContent, semestersWithDates } from './domain/ics';
+import { reconcile } from './domain/sync';
 import Grade from './Grade';
 import Rotina from './Rotina';
 import Concursos from './Concursos';
 import Futuro from './Futuro';
+import Landing from './Landing';
+import { authErrorFromUrl, authHint, isAuthReturn, tabFromHash, type Tab } from './domain/url';
+import { pendingPublish, setGoogleToken } from './gcal';
+import Publicar from './Publicar';
+import Semana from './Semana';
 import { calendarUrl, loadLocal, loadRemote, rotateToken, saveLocal, saveRemote, supabase } from './storage';
 
-type Tab = 'painel' | 'materias' | 'grade' | 'rotina' | 'curriculo' | 'plano' | 'concursos' | 'futuro' | 'calendario';
 const TABS: [Tab, string][] = [['painel', 'Painel'], ['materias', 'Matérias'], ['grade', 'Grade'], ['rotina', 'Rotina'], ['curriculo', 'Currículo'], ['plano', 'Plano até formar'], ['concursos', 'Concursos'], ['futuro', 'Futuro'], ['calendario', 'Calendário']];
+// Lido antes de o Supabase limpar o endereço: esta carga é a volta do login?
+const AUTH_RETURN = isAuthReturn(location.href);
+let authHandled = false;
+
 const fx = (v: number | null | undefined, d = 2) => (v == null ? '—' : v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }));
 const num = (v: string): number | '' => { const n = +v.replace(',', '.'); return v.trim() === '' || Number.isNaN(n) ? '' : n; };
 
 export default function App() {
   const [S, setS] = useState<State>(() => loadLocal() ?? emptyState());
-  const [tab, setTab] = useState<Tab>(() => (location.hash.slice(1) as Tab) || 'painel');
+  const [tab, setTab] = useState<Tab>(() => tabFromHash(location.hash));
+  // Erro devolvido pelo login do Google/Supabase: mostra e limpa o endereço.
+  const [authErr] = useState(() => authErrorFromUrl(location.href));
+  useEffect(() => { if (authErr) history.replaceState(null, '', location.pathname + '#painel'); }, [authErr]);
   const [session, setSession] = useState<Session | null>(null);
+  const [authReady, setAuthReady] = useState(!supabase); // sem Supabase não há login a esperar
   const [token, setToken] = useState<string | null>(null);
   const [sync, setSync] = useState(supabase ? 'Entre para sincronizar' : 'Salvando neste aparelho');
   const timer = useRef<number>();
@@ -29,37 +42,79 @@ export default function App() {
   // login e carga da conta
   useEffect(() => {
     if (!supabase) return;
-    supabase.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    supabase.auth.getSession().then(({ data }) => { setSession(data.session); setAuthReady(true); });
+    const { data } = supabase.auth.onAuthStateChange((e, s) => {
+      setSession(s);
+      // Só na volta do login (não a cada troca de aba): vai para o Painel, ou para o Calendário
+      // se a ida ao Google foi para dar permissão de agenda.
+      if (s && AUTH_RETURN && !authHandled && (e === 'SIGNED_IN' || e === 'INITIAL_SESSION')) {
+        authHandled = true;
+        const to: Tab = pendingPublish() ? 'calendario' : 'painel';
+        if (to === 'calendario' && s.provider_token) setGoogleToken(s.provider_token);
+        history.replaceState(null, '', location.pathname + '#' + to); setTab(to);
+      }
+    });
     return () => data.subscription.unsubscribe();
   }, []);
+  // Sincronização: a versão mais recente vence (domain/sync.ts).
+  const SRef = useRef(S); SRef.current = S;
+  const pending = useRef(false); // há alteração que ainda não chegou à conta
+  const OFFLINE = 'Sem conexão: salvo neste aparelho, envia quando voltar';
+  const push = (s: Session) => {
+    clearTimeout(timer.current);
+    pending.current = false;
+    setSync('Sincronizando…');
+    return saveRemote(s, SRef.current)
+      .then((t) => { if (t) setToken(t); setSync('Sincronizado na sua conta'); })
+      .catch(() => { pending.current = true; setSync(OFFLINE); });
+  };
+  const syncNow = async (s: Session) => {
+    try {
+      const { state, token } = await loadRemote(s);
+      if (token) setToken(token);
+      const action = reconcile(SRef.current.upd, state ? state.upd : null);
+      if (action === 'pull' && state) { SRef.current = state; setS(state); saveLocal(state); setSync('Sincronizado na sua conta'); }
+      else if (action === 'push') await push(s);
+      else setSync('Sincronizado na sua conta');
+    } catch { pending.current = true; setSync(OFFLINE); }
+  };
   useEffect(() => {
     if (!session) return;
-    loadRemote(session).then(({ state, token }) => {
-      setToken(token);
-      if (state && state.upd > S.upd) { setS(state); saveLocal(state); }
-      setSync('Sincronizado na sua conta');
-    });
+    syncNow(session); // ao entrar: sobe o que estava no aparelho ou baixa o da conta
+    // Ao sair da aba, envia na hora o que estiver pendente; ao voltar, confere a conta
+    // (outro aparelho pode ter mudado algo). Ao reconectar, tenta de novo.
+    const onVis = () => {
+      if (document.visibilityState === 'hidden') { if (pending.current) push(session); }
+      else syncNow(session);
+    };
+    const onOnline = () => syncNow(session);
+    document.addEventListener('visibilitychange', onVis);
+    addEventListener('online', onOnline);
+    return () => { document.removeEventListener('visibilitychange', onVis); removeEventListener('online', onOnline); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session]);
-  useEffect(() => { const f = () => setTab((location.hash.slice(1) as Tab) || 'painel'); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
+  useEffect(() => { const f = () => setTab(tabFromHash(location.hash)); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
 
   /** Toda alteração passa por aqui: copia, altera, salva no aparelho e (com atraso) na conta. */
   const change = (fn: (draft: State) => void) => {
     const next = structuredClone(S);
     fn(next);
     next.upd = Date.now();
+    SRef.current = next;
     setS(next);
     saveLocal(next);
     if (session) {
       clearTimeout(timer.current);
+      pending.current = true;
       setSync('Sincronizando…');
-      timer.current = window.setTimeout(() => {
-        saveRemote(session, next).then((t) => { if (t) setToken(t); setSync('Sincronizado na sua conta'); })
-          .catch(() => setSync('Sem sincronizar (salvo neste aparelho)'));
-      }, 900);
+      timer.current = window.setTimeout(() => push(session), 900);
     }
   };
+
+  const authAlert = authErr && <div className="alert" role="alert"><b>Não deu para entrar com Google.</b> {authHint(authErr)}<div className="sm mut">Mensagem do servidor: {authErr.message}</div></div>;
+  if (!authReady) return <div className="boot mut" aria-busy="true">Carregando…</div>;
+  // Site com conta e ninguém logado: página inicial. (Sem Supabase, o app abre direto, salvando no aparelho.)
+  if (supabase && !session) return <Landing onLogin={login} error={authAlert} />;
 
   return (
     <>
@@ -69,7 +124,7 @@ export default function App() {
       </header>
       <nav>{TABS.map(([k, l]) => <a key={k} href={'#' + k} className={tab === k ? 'on' : ''}>{l}</a>)}</nav>
       <main>
-        {tab === 'painel' && <Painel S={S} change={change} />}
+        {tab === 'painel' && <><Semana S={S} /><Painel S={S} change={change} /></>}
         {tab === 'materias' && <Materias S={S} change={change} />}
         {tab === 'grade' && <Grade S={S} change={change} />}
         {tab === 'rotina' && <Rotina S={S} change={change} />}
@@ -77,7 +132,7 @@ export default function App() {
         {tab === 'plano' && <Plano S={S} change={change} />}
         {tab === 'concursos' && <Concursos S={S} change={change} />}
         {tab === 'futuro' && <Futuro S={S} change={change} />}
-        {tab === 'calendario' && <Calendario S={S} change={change} token={token} setToken={setToken} logged={!!session} />}
+        {tab === 'calendario' && <Calendario S={S} change={change} token={token} setToken={setToken} session={session} />}
       </main>
     </>
   );
@@ -95,7 +150,12 @@ type P = { S: State; change: (fn: (d: State) => void) => void };
 function Account({ session }: { session: Session | null }) {
   if (!supabase) return null;
   if (session) return <button className="sm" onClick={() => supabase!.auth.signOut()}>Sair</button>;
-  return <button className="pri sm" onClick={() => supabase!.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin } })}>Entrar com Google</button>;
+  return <button className="pri sm" onClick={login}>Entrar com Google</button>;
+}
+
+/** Volta para a raiz do site; ao voltar logada, o app abre no Painel. */
+function login() {
+  supabase?.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin } });
 }
 
 function Card({ children }: { children: ReactNode }) { return <div className="card">{children}</div>; }
@@ -319,25 +379,27 @@ function Plano({ S, change }: P) {
   );
 }
 
-function Calendario({ S, change, token, setToken, logged }: P & { token: string | null; setToken: (t: string) => void; logged: boolean }) {
+function Calendario({ S, change, token, setToken, session }: P & { token: string | null; setToken: (t: string) => void; session: Session | null }) {
   const sems = allSemesters(S, ['2027/1']).filter((s) => /\d{4}\/\d/.test(s));
   const [copied, setCopied] = useState(false);
   return (
     <section className="stack" style={{ maxWidth: 720 }}>
       <h2>Google Agenda</h2>
-      <p className="mut">Defina início e fim de cada semestre. O app gera o calendário com aulas, rotina e tarefas a cada alteração, e o Google atualiza sozinho pelo link.</p>
+      <p className="mut">Defina início e fim de cada semestre. Depois, com a grade pronta, crie a agenda do semestre no Google. Até lá, o que você muda aqui é só simulação.</p>
       <Card>{sems.map((s) => (
         <div key={s} className="row"><b style={{ width: 70 }}>{s}</b>
           <label className="row sm">Início <input type="date" defaultValue={S.cal[s]?.ini ?? ''} onChange={(e) => change((d) => { d.cal[s] = { ...d.cal[s], ini: e.target.value }; })} /></label>
           <label className="row sm">Fim <input type="date" defaultValue={S.cal[s]?.fim ?? ''} onChange={(e) => change((d) => { d.cal[s] = { ...d.cal[s], fim: e.target.value }; })} /></label>
           <span className="mut sm">{semItems(S, s).length} matérias</span></div>))}</Card>
+      {supabase && <Publicar S={S} change={change} session={session} sems={sems} />}
+      {supabase && <h3>Outras formas</h3>}
+      {supabase && <p className="sm mut">Use uma só: o arquivo ou o link junto com a agenda acima duplica os eventos no Google.</p>}
       <Card>
         <b>Arquivo para o Google Agenda</b>
         <p className="sm mut">Gera um .ics com aulas, rotina e tarefas dos semestres com datas, e as datas dos concursos. No Google Agenda (computador): Configurações → Importar e exportar → Importar. Se mudar a grade, apague a agenda “UFMG” e importe de novo.</p>
         <button className="pri sm" disabled={!hasCalendarContent(S)} onClick={() => download('ufmg.ics', buildIcs(S, semestersWithDates(S)), 'text/calendar')}>Baixar arquivo .ics</button>
       </Card>
       {!supabase && <p className="sm mut">O link de assinatura automática precisa de um servidor (Supabase, ver docs/DEPLOY.md). Rodando só no seu PC, use o arquivo acima.</p>}
-      {supabase && !logged && <div className="alert warn">Entre com Google para gerar o seu link.</div>}
       {token && (
         <Card>
           <p className="sm">Seu link secreto. Quem tiver o link vê suas aulas e sua rotina.</p>
@@ -346,7 +408,7 @@ function Calendario({ S, change, token, setToken, logged }: P & { token: string 
             <button className="pri sm" onClick={() => navigator.clipboard.writeText(calendarUrl(token)).then(() => setCopied(true))}>{copied ? 'Copiado' : 'Copiar link'}</button>
             <button className="sm" onClick={() => rotateToken().then((t) => t && setToken(t))}>Gerar novo link</button>
           </div>
-          <ol className="sm"><li>No Google Agenda (computador): Outras agendas → + → Do URL.</li><li>Cole o link e adicione. O Google atualiza a cada algumas horas.</li></ol>
+          <ol className="sm"><li>No Google Agenda (computador): Outras agendas → + → Do URL.</li><li>Cole o link e adicione. O link mostra a última versão publicada; o Google atualiza a cada algumas horas.</li></ol>
         </Card>)}
     </section>
   );

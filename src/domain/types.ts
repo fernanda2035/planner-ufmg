@@ -60,7 +60,11 @@ export interface Settings {
   corte: number; vidas: number;
 }
 
-export interface SemesterCalendar { ini?: string; fim?: string; a?: boolean; r?: boolean; t?: boolean }
+export interface SemesterCalendar {
+  ini?: string; fim?: string; a?: boolean; r?: boolean; t?: boolean;
+  /** Agenda criada no Google para este semestre (id do Google) e a última publicação. */
+  gid?: string; pub?: { h: string; at: number };
+}
 
 // ---------- concursos ----------
 export type ConcursoStatus = 'aut' | 'ab' | 'insc' | 'prova' | 'res';

@@ -24,7 +24,23 @@ Tudo cabe nos planos gratuitos do Supabase e da Vercel.
 2. Framework: Vite. Variáveis de ambiente: `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`.
 3. Depois do deploy, acrescente a URL da Vercel nas Redirect URLs do Supabase (passo 1.4).
 
-## 3. Google Agenda por link
+## 3. Agenda do semestre no Google (botão "Criar no Google Agenda")
+O site é um rascunho: grade e rotina só vão para o Google quando você publica.
+O app pede a permissão `calendar.app.created`, que só alcança as agendas criadas por ele.
+
+No Google Cloud (projeto do login):
+1. **APIs e serviços → Biblioteca**: ative a **Google Calendar API**.
+2. **Tela de permissão OAuth → Acesso a dados → Adicionar escopos**: inclua
+   `https://www.googleapis.com/auth/calendar.app.created`.
+3. App em modo **Teste**: em **Público-alvo → Usuários de teste**, inclua o seu e-mail.
+4. A CSP já libera `https://www.googleapis.com` (vercel.json e vite.config.ts).
+
+No app: aba **Calendário** → datas do semestre → **Criar no Google Agenda**.
+Depois de mudar a grade, **Atualizar no Google Agenda** troca os eventos da agenda "UFMG <semestre>".
+Editar eventos direto nessa agenda do Google não adianta: a próxima atualização sobrescreve.
+
+## 4. Google Agenda por link (alternativa)
+Não use junto com a agenda acima: duplica os eventos. O link mostra a última versão publicada.
 1. No app, aba **Calendário**: preencha início e fim do semestre.
 2. Copie o link e, no Google Agenda (computador): **Outras agendas → + → Do URL**.
 3. O Google atualiza a assinatura a cada algumas horas. Se o link vazar, use **Gerar novo link**.

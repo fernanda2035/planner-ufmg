@@ -19,20 +19,32 @@ export function saveLocal(S: State) {
 
 export async function loadRemote(session: Session): Promise<{ state: State | null; token: string | null }> {
   if (!supabase) return { state: null, token: null };
-  const { data } = await supabase.from('planner_state').select('state, calendar_token').eq('user_id', session.user.id).maybeSingle();
+  // Erro de leitura NÃO pode parecer "conta vazia": isso faria o aparelho sobrescrever a conta.
+  const { data, error } = await supabase.from('planner_state').select('state, calendar_token').eq('user_id', session.user.id).maybeSingle();
+  if (error) throw error;
   return { state: data?.state ? normalize(data.state) : null, token: data?.calendar_token ?? null };
 }
 
-/** Grava estado + calendário gerado. Última gravação vence (o app compara `upd` ao carregar). */
+/**
+ * Grava o estado. Última gravação vence (o app compara `upd` ao carregar).
+ * NÃO mexe no calendário do link: simular na grade não pode mudar o Google Agenda (ver saveIcs).
+ */
 export async function saveRemote(session: Session, S: State): Promise<string | null> {
   if (!supabase) return null;
-  let ics: string | null = null;
-  try { if (hasCalendarContent(S)) ics = buildIcs(S, semestersWithDates(S)); } catch { ics = null; }
   const { data, error } = await supabase.from('planner_state')
-    .upsert({ user_id: session.user.id, state: S, ics, updated_at: new Date().toISOString() })
+    .upsert({ user_id: session.user.id, state: S, updated_at: new Date().toISOString() })
     .select('calendar_token').single();
   if (error) throw error;
   return data.calendar_token;
+}
+
+/** Atualiza o calendário servido pelo link secreto. Só ao publicar. */
+export async function saveIcs(session: Session, S: State): Promise<void> {
+  if (!supabase) return;
+  let ics: string | null = null;
+  try { if (hasCalendarContent(S)) ics = buildIcs(S, semestersWithDates(S)); } catch { ics = null; }
+  const { error } = await supabase.from('planner_state').update({ ics }).eq('user_id', session.user.id);
+  if (error) throw error;
 }
 
 export async function rotateToken(): Promise<string | null> {
