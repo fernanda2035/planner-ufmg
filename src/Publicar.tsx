@@ -1,26 +1,23 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
-import { agendaCount, agendaHash, googleEvents, semesterReady, ymd } from './domain/agenda';
-import { currentSem } from './domain/routine';
+import { agendaCount, agendaHash, googleEvents, semesterReady } from './domain/agenda';
 import type { State } from './domain/types';
 import { GcalAuthError, askCalendarAccess, clearPending, hasGoogleToken, pendingPublish, publishSemester } from './gcal';
 import { saveIcs } from './storage';
 
-type P = { S: State; change: (fn: (d: State) => void) => void; session: Session | null; sems: string[] };
+type P = { S: State; change: (fn: (d: State) => void) => void; session: Session | null; sem: string; setSem: (s: string) => void };
 
 const when = (t: number) => new Date(t).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
 /**
  * Publicar o semestre no Google Agenda. Até clicar aqui, tudo no site é simulação.
  */
-export default function Publicar({ S, change, session, sems }: P) {
-  const today = ymd(new Date());
-  const [sem, setSem] = useState(() => pendingPublish()
-    ?? sems.find((s) => S.cal[s]?.fim && S.cal[s].fim! >= today && !semesterReady(S, s))
-    ?? currentSem(S));
+export default function Publicar({ S, change, session, sem, setSem }: P) {
   const [busy, setBusy] = useState<{ d: number; t: number } | null>(null);
+  const [msgFor, setMsgFor] = useState(sem);
   const [msg, setMsg] = useState<{ ok: boolean; text: string; auth?: boolean } | null>(null);
 
+  if (msgFor !== sem) { setMsgFor(sem); setMsg(null); } // trocou de semestre: some a mensagem antiga
   const events = useMemo(() => googleEvents(S, sem), [S, sem]);
   const n = useMemo(() => agendaCount(S, sem), [S, sem]);
   const notReady = semesterReady(S, sem);
@@ -58,9 +55,6 @@ export default function Publicar({ S, change, session, sems }: P) {
     <div className="card stack">
       <b>Agenda do semestre no Google</b>
       <p className="sm mut" style={{ margin: 0 }}>Mexa à vontade na grade e na rotina: o Google Agenda só muda quando você clicar em publicar.</p>
-      <label className="row sm">Semestre
-        <select value={sem} onChange={(e) => { setSem(e.target.value); setMsg(null); }}>{sems.map((s) => <option key={s}>{s}</option>)}</select>
-      </label>
 
       {notReady
         ? <p className="alert warn sm" style={{ margin: 0 }}>{notReady}</p>

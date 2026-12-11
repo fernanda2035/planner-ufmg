@@ -99,3 +99,7 @@ input[type=radio]{min-height:0;width:20px;height:20px}
 @media(max-width:520px){.semana{padding:12px}.semana .week-wrap{padding:8px 4px}.wk-dn{display:none}.wk-dn1{display:inline}.wk-today>b{padding:1px 5px}}
 .wk-fim{display:inline-block;margin-left:4px;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font-size:10px;line-height:16px;vertical-align:1px}
 @media(max-width:520px){.wk-fim{margin-left:2px;padding:0;width:7px;height:7px;font-size:0;vertical-align:2px}}
+.aulas{list-style:none;margin:0;padding:0}
+.aulas li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:4px 10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.aulas li>.dot{margin-top:7px}.aulas-h{grid-column:2;display:flex;gap:4px;flex-wrap:wrap}
+@media(min-width:700px){.aulas li{grid-template-columns:12px minmax(0,1fr) auto}.aulas-h{grid-column:3;justify-content:flex-end}}

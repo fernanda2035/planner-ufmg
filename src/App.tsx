@@ -6,7 +6,7 @@ import {
 } from './domain/rules';
 import { applyHistory, newAttempt, normalize } from './domain/state';
 import { STATUS_LABEL, emptyState, type Attempt, type State, type Status } from './domain/types';
-import { buildIcs, hasCalendarContent, semestersWithDates } from './domain/ics';
+import { buildIcs } from './domain/ics';
 import { reconcile } from './domain/sync';
 import Grade from './Grade';
 import Rotina from './Rotina';
@@ -16,6 +16,9 @@ import Landing from './Landing';
 import { authErrorFromUrl, authHint, isAuthReturn, tabFromHash, type Tab } from './domain/url';
 import { pendingPublish, setGoogleToken } from './gcal';
 import Publicar from './Publicar';
+import AulasSemestre from './AulasSemestre';
+import { semesterReady, ymd } from './domain/agenda';
+import { currentSem } from './domain/routine';
 import Semana from './Semana';
 import { calendarUrl, loadLocal, loadRemote, rotateToken, saveLocal, saveRemote, supabase } from './storage';
 
@@ -380,8 +383,14 @@ function Plano({ S, change }: P) {
 }
 
 function Calendario({ S, change, token, setToken, session }: P & { token: string | null; setToken: (t: string) => void; session: Session | null }) {
-  const sems = allSemesters(S, ['2027/1']).filter((s) => /\d{4}\/\d/.test(s));
   const [copied, setCopied] = useState(false);
+  // Um semestre escolhido vale para a lista de aulas, o arquivo e o Google.
+  const today = ymd(new Date());
+  const [sem, setSem] = useState(() => pendingPublish()
+    ?? allSemesters(S, ['2027/1']).find((s) => S.cal[s]?.fim && S.cal[s].fim! >= today && !semesterReady(S, s))
+    ?? currentSem(S));
+  const sems = [...new Set([...allSemesters(S, ['2027/1']), sem])].filter((s) => /\d{4}\/\d/.test(s));
+  const ready = !!S.cal[sem]?.ini && !!S.cal[sem]?.fim;
   return (
     <section className="stack" style={{ maxWidth: 720 }}>
       <h2>Google Agenda</h2>
@@ -391,13 +400,18 @@ function Calendario({ S, change, token, setToken, session }: P & { token: string
           <label className="row sm">Início <input type="date" defaultValue={S.cal[s]?.ini ?? ''} onChange={(e) => change((d) => { d.cal[s] = { ...d.cal[s], ini: e.target.value }; })} /></label>
           <label className="row sm">Fim <input type="date" defaultValue={S.cal[s]?.fim ?? ''} onChange={(e) => change((d) => { d.cal[s] = { ...d.cal[s], fim: e.target.value }; })} /></label>
           <span className="mut sm">{semItems(S, s).length} matérias</span></div>))}</Card>
-      {supabase && <Publicar S={S} change={change} session={session} sems={sems} />}
+      <label className="row"><b>Semestre</b>
+        <select value={sem} onChange={(e) => setSem(e.target.value)}>{sems.map((s) => <option key={s}>{s}</option>)}</select>
+      </label>
+      <AulasSemestre S={S} sem={sem} />
+      {supabase && <Publicar S={S} change={change} session={session} sem={sem} setSem={setSem} />}
       {supabase && <h3>Outras formas</h3>}
       {supabase && <p className="sm mut">Use uma só: o arquivo ou o link junto com a agenda acima duplica os eventos no Google.</p>}
       <Card>
-        <b>Arquivo para o Google Agenda</b>
-        <p className="sm mut">Gera um .ics com aulas, rotina e tarefas dos semestres com datas, e as datas dos concursos. No Google Agenda (computador): Configurações → Importar e exportar → Importar. Se mudar a grade, apague a agenda “UFMG” e importe de novo.</p>
-        <button className="pri sm" disabled={!hasCalendarContent(S)} onClick={() => download('ufmg.ics', buildIcs(S, semestersWithDates(S)), 'text/calendar')}>Baixar arquivo .ics</button>
+        <b>Baixar o calendário de {sem}</b>
+        <p className="sm mut">Arquivo .ics com as aulas acima, a rotina, as tarefas e as datas de concurso. Abre no Google Agenda, no Outlook e no celular. No Google Agenda (computador): Configurações → Importar e exportar → Importar. Se mudar a grade, apague os eventos antigos e importe de novo.</p>
+        {!ready && <p className="sm alert warn">Preencha início e fim de {sem} para baixar.</p>}
+        <button className="pri sm" disabled={!ready} onClick={() => download(`ufmg-${sem.replace('/', '-')}.ics`, buildIcs(S, sem), 'text/calendar')}>Baixar {sem} (.ics)</button>
       </Card>
       {!supabase && <p className="sm mut">O link de assinatura automática precisa de um servidor (Supabase, ver docs/DEPLOY.md). Rodando só no seu PC, use o arquivo acima.</p>}
       {token && (
