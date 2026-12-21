@@ -7,7 +7,7 @@ import {
 import { applyHistory, newAttempt, normalize } from './domain/state';
 import { STATUS_LABEL, emptyState, type Attempt, type State, type Status } from './domain/types';
 import { buildIcs } from './domain/ics';
-import { reconcile } from './domain/sync';
+import { reconcile, syncErrorText } from './domain/sync';
 import Grade from './Grade';
 import Rotina from './Rotina';
 import Concursos from './Concursos';
@@ -62,14 +62,15 @@ export default function App() {
   // Sincronização: a versão mais recente vence (domain/sync.ts).
   const SRef = useRef(S); SRef.current = S;
   const pending = useRef(false); // há alteração que ainda não chegou à conta
-  const OFFLINE = 'Sem conexão: salvo neste aparelho, envia quando voltar';
+  // Com internet, mostra o motivo real da falha; "sem conexão" só quando é a rede.
+  const fail = (err: unknown) => { pending.current = true; setSync(syncErrorText(navigator.onLine, err)); };
   const push = (s: Session) => {
     clearTimeout(timer.current);
     pending.current = false;
     setSync('Sincronizando…');
     return saveRemote(s, SRef.current)
       .then((t) => { if (t) setToken(t); setSync('Sincronizado na sua conta'); })
-      .catch(() => { pending.current = true; setSync(OFFLINE); });
+      .catch(fail);
   };
   const syncNow = async (s: Session) => {
     try {
@@ -79,7 +80,7 @@ export default function App() {
       if (action === 'pull' && state) { SRef.current = state; setS(state); saveLocal(state); setSync('Sincronizado na sua conta'); }
       else if (action === 'push') await push(s);
       else setSync('Sincronizado na sua conta');
-    } catch { pending.current = true; setSync(OFFLINE); }
+    } catch (err) { fail(err); }
   };
   useEffect(() => {
     if (!session) return;
@@ -158,7 +159,7 @@ function Account({ session }: { session: Session | null }) {
 
 /** Volta para a raiz do site; ao voltar logada, o app abre no Painel. */
 function login() {
-  supabase?.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin } });
+  supabase?.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin, queryParams: { prompt: 'select_account' } } });
 }
 
 function Card({ children }: { children: ReactNode }) { return <div className="card">{children}</div>; }

@@ -14,3 +14,19 @@ export function reconcile(localUpd: number, remoteUpd: number | null): SyncActio
   if (localUpd > remoteUpd) return 'push';
   return 'none';
 }
+
+export const OFFLINE_MSG = 'Sem conexão: salvo neste aparelho, envia quando voltar';
+
+/**
+ * Texto do status quando a sincronização falha. "Sem conexão" só quando é mesmo a rede;
+ * com internet, mostra o motivo (por exemplo "permission denied" por falta de permissão no banco).
+ */
+export function syncErrorText(online: boolean, err: unknown): string {
+  if (!online) return OFFLINE_MSG;
+  let msg = '';
+  if (typeof err === 'string') msg = err;
+  else if (err && typeof err === 'object' && typeof (err as { message?: unknown }).message === 'string') msg = (err as { message: string }).message;
+  msg = msg.trim();
+  if (/failed to fetch|networkerror|load failed|network request failed/i.test(msg)) return OFFLINE_MSG;
+  return msg ? `Não sincronizou (${msg}). Salvo neste aparelho.` : 'Não sincronizou. Salvo neste aparelho.';
+}

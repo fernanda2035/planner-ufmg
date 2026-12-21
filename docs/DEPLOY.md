@@ -4,7 +4,9 @@ Tudo cabe nos planos gratuitos do Supabase e da Vercel.
 
 ## 1. Supabase (banco, login e função do calendário)
 1. Crie um projeto em https://supabase.com.
-2. **SQL Editor** → cole e rode `supabase/migrations/001_planner_state.sql`.
+2. **SQL Editor** → cole e rode, nesta ordem, `supabase/migrations/001_planner_state.sql`,
+   `002_harden_calendar_token.sql` e `003_grants_data_api.sql`. Sem a 003, projetos novos
+   do Supabase recusam a leitura ("permission denied") e o app não sincroniza.
 3. **Authentication → Providers → Google**: ative e cole o Client ID e o Secret do Google Cloud
    (APIs e serviços → Credenciais → ID do cliente OAuth → Aplicativo da Web).
    Em "URIs de redirecionamento autorizados" use a URL de callback que o Supabase mostra.
