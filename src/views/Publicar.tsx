@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
-import { agendaCount, agendaHash, googleEvents, semesterReady } from './domain/agenda';
-import type { State } from './domain/types';
-import { GcalAuthError, askCalendarAccess, clearPending, hasGoogleToken, pendingPublish, publishSemester } from './gcal';
-import { saveIcs } from './storage';
+import { agendaCount, agendaHash, googleEvents, semesterReady } from '../domain/agenda';
+import type { State } from '../domain/types';
+import { GcalAuthError, askCalendarAccess, clearPending, hasGoogleToken, pendingPublish, publishSemester } from '../gcal';
+import { saveIcs } from '../storage';
 
 type P = { S: State; change: (fn: (d: State) => void) => void; session: Session | null; sem: string; setSem: (s: string) => void };
 

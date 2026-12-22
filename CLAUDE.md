@@ -18,7 +18,10 @@ Interface em português do Brasil, pensada para celular primeiro.
     análise de grade, deslocamento, rotina, projeção até a formatura.
   - `ics.ts` calendário iCalendar; `state.ts` histórico do SIGA e normalização do estado.
   - `parsers/` leitura dos PDFs do SIGA (mapa de ofertas e histórico) com pdf.js.
-- `src/App.tsx` — interface (abas pelo hash da URL). `src/storage.ts` — localStorage + Supabase.
+- `src/App.tsx` — casca: login, sincronização e navegação (barra de baixo no celular, lateral no
+  computador; abas pelo hash da URL). Cada aba fica em `src/views/` (menus em `views/nav.ts`).
+  `src/ui.tsx` — peças visuais compartilhadas (cartão, anel, ícones SVG, mascote `Trem`).
+  `src/storage.ts` — localStorage + Supabase.
 - `supabase/` — tabela `planner_state` (um JSON por usuária, com RLS) e a função `calendar`
   que serve o `.ics` pelo token secreto para o Google Agenda assinar por link.
 
@@ -49,4 +52,6 @@ Interface em português do Brasil, pensada para celular primeiro.
 ## Estilo
 - Mapa de metrô: 12 períodos como estações. Cores: azul obrigatórias, âmbar optativas,
   verde complementar/aprovado, vermelho alerta. Fonte Figtree. Alvos de toque de 44px.
+- Visual inspirado em Nubank/Duolingo: cartões sem borda com sombra, botões "gordinhos"
+  (sombra sólida embaixo), números grandes, telas vazias com o trenzinho. Tema segue o celular.
 - Textos curtos, em português, sem jargão. Datas no formato brasileiro.

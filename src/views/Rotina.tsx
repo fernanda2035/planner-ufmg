@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import WeekBoard, { Key, groupColor, type Blk } from './WeekBoard';
-import { planSemesters } from './domain/grade';
-import { currentSem, removeRoutine, routineWeekHours, saveRoutine, validateRoutine, type RoutineDraft } from './domain/routine';
-import { DIAS, analyse, info, routineConflicts, routineSlots, toMin, weekLoad } from './domain/rules';
-import { ROUTINE_LABEL, type RoutineType, type Settings, type State, type Weekday } from './domain/types';
+import { planSemesters } from '../domain/grade';
+import { currentSem, removeRoutine, routineWeekHours, saveRoutine, validateRoutine, type RoutineDraft } from '../domain/routine';
+import { DIAS, analyse, info, routineConflicts, routineSlots, toMin, weekLoad } from '../domain/rules';
+import { ROUTINE_LABEL, type RoutineType, type Settings, type State, type Weekday } from '../domain/types';
 
 type P = { S: State; change: (fn: (d: State) => void) => void };
 

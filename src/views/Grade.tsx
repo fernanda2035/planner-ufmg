@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { COURSES, GROUPS, PERICIA } from './domain/curriculum';
-import { applyOffer, attemptFor, defaultPlanSem, mergeOffers, planSemesters, searchOffers, type OfferFilter } from './domain/grade';
-import type { Offer } from './domain/parsers/oferta';
-import { DIAS, analyse, info, isApproved, prereqStatus } from './domain/rules';
-import type { Attempt, State } from './domain/types';
+import { COURSES, GROUPS, PERICIA } from '../domain/curriculum';
+import { applyOffer, attemptFor, defaultPlanSem, mergeOffers, planSemesters, searchOffers, type OfferFilter } from '../domain/grade';
+import type { Offer } from '../domain/parsers/oferta';
+import { DIAS, analyse, info, isApproved, prereqStatus } from '../domain/rules';
+import type { Attempt, State } from '../domain/types';
 import WeekBoard, { Key, groupColor, type Blk } from './WeekBoard';
-import { clearOffers, loadOffers, offerSemesters, saveOffers } from './offers-db';
+import { clearOffers, loadOffers, offerSemesters, saveOffers } from '../offers-db';
 
 type P = { S: State; change: (fn: (d: State) => void) => void };
 type Prog = { k: number; nf: number; name: string; n: number; t: number };
@@ -30,9 +30,9 @@ export default function Grade({ S, change }: P) {
     const list = [...files]; if (!list.length) return;
     setMsg('');
     try {
-      const { loadPdfJs } = await import('./pdf');
-      const { parseOfferPdf } = await import('./domain/parsers/oferta');
-      const { PDF_LIMITS } = await import('./domain/parsers/pdf');
+      const { loadPdfJs } = await import('../pdf');
+      const { parseOfferPdf } = await import('../domain/parsers/oferta');
+      const { PDF_LIMITS } = await import('../domain/parsers/pdf');
       const pdfjs = await loadPdfJs();
       let all = offers, read = 0;
       const other = new Set<string>();

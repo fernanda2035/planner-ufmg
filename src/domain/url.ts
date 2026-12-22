@@ -1,5 +1,5 @@
 /** Abas do app, na ordem do menu. */
-export const TAB_IDS = ['painel', 'materias', 'grade', 'rotina', 'curriculo', 'plano', 'concursos', 'futuro', 'calendario'] as const;
+export const TAB_IDS = ['painel', 'materias', 'estudar', 'concursos', 'mais', 'grade', 'rotina', 'curriculo', 'plano', 'futuro', 'calendario'] as const;
 export type Tab = (typeof TAB_IDS)[number];
 
 /** Aba pelo hash; qualquer outra coisa (inclusive o retorno do login) cai no Painel. */

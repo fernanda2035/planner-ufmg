@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { OFFLINE_MSG, reconcile, syncErrorText } from '../sync';
+import { OFFLINE_MSG, reconcile, syncErrorText, syncKind } from '../sync';
 
 describe('reconcile', () => {
   it('conta vazia: sobe o que está no aparelho', () => {
@@ -31,5 +31,15 @@ describe('syncErrorText', () => {
   });
   it('erro sem mensagem: texto genérico, sem dizer que é a rede', () => {
     expect(syncErrorText(true, null)).toBe('Não sincronizou. Salvo neste aparelho.');
+  });
+});
+
+describe('syncKind', () => {
+  it('classifica o status para a bolinha do topo', () => {
+    expect(syncKind('Sincronizado na sua conta')).toBe('ok');
+    expect(syncKind('Sincronizando…')).toBe('busy');
+    expect(syncKind('Salvando neste aparelho')).toBe('local');
+    expect(syncKind(OFFLINE_MSG)).toBe('off');
+    expect(syncKind(syncErrorText(true, { message: 'permission denied for table planner_state' }))).toBe('err');
   });
 });

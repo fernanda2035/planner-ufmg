@@ -30,3 +30,13 @@ export function syncErrorText(online: boolean, err: unknown): string {
   if (/failed to fetch|networkerror|load failed|network request failed/i.test(msg)) return OFFLINE_MSG;
   return msg ? `Não sincronizou (${msg}). Salvo neste aparelho.` : 'Não sincronizou. Salvo neste aparelho.';
 }
+
+/** Tipo do status, para o indicador compacto do topo (bolinha colorida). */
+export type SyncKind = 'ok' | 'busy' | 'local' | 'off' | 'err';
+export function syncKind(text: string): SyncKind {
+  if (text.startsWith('Sincronizado')) return 'ok';
+  if (text.startsWith('Sincronizando')) return 'busy';
+  if (text === OFFLINE_MSG) return 'off';
+  if (text.startsWith('Salvando neste aparelho') || text.startsWith('Entre para')) return 'local';
+  return 'err';
+}

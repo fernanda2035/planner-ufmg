@@ -1,9 +1,9 @@
 import { useMemo, useRef, useState } from 'react';
 import WeekBoard, { Key, groupColor, type Blk } from './WeekBoard';
 import { ROUTINE_COLOR } from './Rotina';
-import { addDays, agendaHash, classesUntil, googleEvents, weekLabel, weekStart, weekView, weekdayOf, ymd } from './domain/agenda';
-import { DIAS } from './domain/rules';
-import type { State, Weekday } from './domain/types';
+import { addDays, agendaHash, classesUntil, googleEvents, weekLabel, weekStart, weekView, weekdayOf, ymd } from '../domain/agenda';
+import { DIAS } from '../domain/rules';
+import type { State, Weekday } from '../domain/types';
 
 const WEEK: Weekday[] = [1, 2, 3, 4, 5, 6, 0];
 

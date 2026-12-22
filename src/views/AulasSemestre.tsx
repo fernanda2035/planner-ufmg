@@ -1,6 +1,6 @@
 import WeekBoard, { Key, groupColor, type Blk } from './WeekBoard';
-import { DIAS, info, semItems, toMin } from './domain/rules';
-import type { State, Weekday } from './domain/types';
+import { DIAS, info, semItems, toMin } from '../domain/rules';
+import type { State, Weekday } from '../domain/types';
 
 const WEEK: Weekday[] = [1, 2, 3, 4, 5, 6, 0];
 const ORDER = (d: Weekday) => (d + 6) % 7; // segunda primeiro

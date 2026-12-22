@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import {
   DATE_LABEL, allDates, dueSoon, evolution, newConcurso, passedCut, removeConcurso, safeUrl, todayYmd, totalScore, validateConcurso, type EvoSeries,
-} from './domain/concursos';
-import { CONCURSO_STATUS, type Concurso, type ConcursoDateKey, type ConcursoStatus, type State } from './domain/types';
+} from '../domain/concursos';
+import { CONCURSO_STATUS, type Concurso, type ConcursoDateKey, type ConcursoStatus, type State } from '../domain/types';
 
 type P = { S: State; change: (fn: (d: State) => void) => void };
 

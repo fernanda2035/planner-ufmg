@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { DIAS } from './domain/rules';
-import type { Weekday } from './domain/types';
+import { DIAS } from '../domain/rules';
+import type { Weekday } from '../domain/types';
 
 /** Um retângulo no quadro. `full` = cor cheia; `soft` = tom claro com borda; `bad` = choque. */
 export interface Blk {

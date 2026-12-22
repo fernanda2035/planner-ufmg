@@ -1,6 +1,6 @@
-import { daysUntil, safeUrl, todayYmd } from './domain/concursos';
-import { CEFR, TITULO_LABEL, interByDeadline, levelsShort, meetsLevel, newId, progress, titlesScore } from './domain/futuro';
-import type { Cefr, CheckItem, Futuro as F, PosRow, State, TituloCat } from './domain/types';
+import { daysUntil, safeUrl, todayYmd } from '../domain/concursos';
+import { CEFR, TITULO_LABEL, interByDeadline, levelsShort, meetsLevel, newId, progress, titlesScore } from '../domain/futuro';
+import type { Cefr, CheckItem, Futuro as F, PosRow, State, TituloCat } from '../domain/types';
 
 type P = { S: State; change: (fn: (d: State) => void) => void };
 type U = (fn: (f: F, d: State) => void) => void;

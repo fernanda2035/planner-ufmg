@@ -4,6 +4,8 @@ import { authErrorFromUrl, authHint, isAuthReturn, tabFromHash } from '../url';
 describe('endereço e retorno do login', () => {
   it('abre a aba do hash; retorno do login cai no Painel', () => {
     expect(tabFromHash('#grade')).toBe('grade');
+    expect(tabFromHash('#estudar')).toBe('estudar');
+    expect(tabFromHash('#mais')).toBe('mais');
     expect(tabFromHash('')).toBe('painel');
     expect(tabFromHash('#')).toBe('painel');
     expect(tabFromHash('#access_token=abc&refresh_token=x')).toBe('painel');
