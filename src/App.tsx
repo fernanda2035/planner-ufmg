@@ -136,7 +136,7 @@ export default function App() {
         <main id="conteudo">
           {tab === 'painel' && <Inicio S={S} change={change} />}
           {tab === 'materias' && <Materias S={S} change={change} />}
-          {tab === 'estudar' && <Estudar />}
+          {tab === 'estudar' && <Estudar S={S} change={change} />}
           {tab === 'grade' && <Grade S={S} change={change} />}
           {tab === 'rotina' && <Rotina S={S} change={change} />}
           {tab === 'curriculo' && <Curriculo S={S} change={change} />}

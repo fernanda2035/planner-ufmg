@@ -38,5 +38,9 @@ export function normalize(raw: unknown): State {
     ...base, ...s, cfg: { ...base.cfg, ...(s.cfg || {}) }, at: s.at || [], rot: s.rot || [], cal: s.cal || {}, siga: s.siga || {},
     conc: Array.isArray(s.conc) ? s.conc.map((c) => ({ ...c, notas: Array.isArray(c.notas) ? c.notas : [] })) : [],
     fut: { ...base.fut, ...fut },
+    est: {
+      ...base.est, ...(s.est || {}),
+      temas: Array.isArray(s.est?.temas) ? s.est!.temas : [], ses: Array.isArray(s.est?.ses) ? s.est!.ses : [],
+    },
   };
 }

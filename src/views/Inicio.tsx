@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { todayYmd } from '../domain/concursos';
 import { concursoFocus, inDays, semesterCards, type Countdown, type SubjectCard } from '../domain/inicio';
 import { integration, livesUsed, nsgOverall } from '../domain/rules';
+import { fmtDur, studyStreak, topicName, weekStudy } from '../domain/estudo';
 import { Empty, Icon, Ring, fx } from '../ui';
 import Painel from './Painel';
 import Semana from './Semana';
@@ -29,6 +30,8 @@ export default function Inicio({ S, change }: P) {
           ? <ul className="subj-row">{cards.map((c) => <SubjectTile key={c.a.id} c={c} />)}</ul>
           : <div className="card"><Empty title="Nenhuma matéria neste semestre" action={<a className="btn pri" href="#mais">Importar histórico do SIGA</a>}>Importe o histórico ou planeje matérias no Currículo.</Empty></div>}
       </section>
+
+      <EstudoMini S={S} today={today} />
 
       <Semana S={S} />
 
@@ -99,5 +102,20 @@ function Resumo({ S }: Pick<P, 'S'>) {
         <span><span className="sm mut">Vidas</span><b className="vidas">{Array.from({ length: S.cfg.vidas }, (_, i) => <i key={i} className={i < left ? 'on' : ''} />)}</b><span className="sm mut">{left} de {S.cfg.vidas}</span></span>
       </div>
     </section>
+  );
+}
+
+/** Estudo da semana em uma linha; com cronômetro ligado, mostra o que está estudando. */
+function EstudoMini({ S, today }: Pick<P, 'S'> & { today: string }) {
+  const w = weekStudy(S, today), streak = studyStreak(S, today), run = S.est.run;
+  return (
+    <a href="#estudar" className={'card estudo-mini' + (run ? ' on' : '')}>
+      <Ring value={w.total / (w.meta || 1)} size={52} stroke={7} color={w.total >= w.meta ? 'var(--grn)' : 'var(--blue)'}><Icon name="timer" size={20} /></Ring>
+      <span className="stack" style={{ gap: 2 }}>
+        {run ? <><b>Estudando agora</b><span className="sm mut">{topicName(S, run.t)}</span></>
+          : <><b>{fmtDur(w.total)} de estudo esta semana</b><span className="sm mut">Meta {fmtDur(w.meta)}{streak ? ` · 🔥 ${streak} dia${streak > 1 ? 's' : ''} seguido${streak > 1 ? 's' : ''}` : ''}</span></>}
+      </span>
+      <Icon name="chevron" />
+    </a>
   );
 }

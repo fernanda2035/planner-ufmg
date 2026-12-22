@@ -99,6 +99,22 @@ export interface Futuro {
   fump: CheckItem[]; cenex: CheckItem[];
 }
 
+// ---------- estudo (cronômetro) ----------
+export type StudyCat = 'ufmg' | 'conc' | 'idioma' | 'fora';
+export const STUDY_CAT: Record<StudyCat, string> = { ufmg: 'UFMG', conc: 'Concurso', idioma: 'Idioma', fora: 'Por fora' };
+/** Assunto que você cadastrou (as matérias da UFMG do semestre entram sozinhas). */
+export interface StudyTopic { id: string; n: string; cat: StudyCat; arq?: boolean }
+/** Sessão de estudo: `t` é o id do assunto ou "ufmg:CÓDIGO"; `dia` em AAAA-MM-DD. */
+export interface StudySession { id: string; t: string; dia: string; min: number }
+export interface Estudo {
+  temas: StudyTopic[];
+  ses: StudySession[];
+  /** Cronômetro ligado: assunto e início (ms). Fica salvo, então sobrevive a fechar o app. */
+  run?: { t: string; ini: number };
+  /** Meta da semana em minutos. */
+  meta: number;
+}
+
 export interface State {
   v: number; upd: number; seq: number;
   at: Attempt[];
@@ -108,6 +124,7 @@ export interface State {
   cfg: Settings;
   conc: Concurso[];
   fut: Futuro;
+  est: Estudo;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -117,7 +134,7 @@ export const DEFAULT_SETTINGS: Settings = {
 };
 
 export function emptyState(): State {
-  return { v: 1, upd: 0, seq: 0, at: [], siga: {}, rot: [], cal: {}, cfg: { ...DEFAULT_SETTINGS }, conc: [], fut: defaultFuturo() };
+  return { v: 1, upd: 0, seq: 0, at: [], siga: {}, rot: [], cal: {}, cfg: { ...DEFAULT_SETTINGS }, conc: [], fut: defaultFuturo(), est: { temas: [], ses: [], meta: 600 } };
 }
 
 /**
