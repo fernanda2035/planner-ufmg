@@ -276,3 +276,6 @@ details.card>summary{cursor:pointer;min-height:44px;display:flex;align-items:cen
 .estudo-mini.on{background:var(--blue-soft)}.estudo-mini>.ico{color:var(--mut)}
 .ses-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}
 .ses-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ===== Grade compartilhada ===== */
+.shared{padding:24px max(4vw,16px) 48px}
+.shared-h{display:flex;align-items:center;gap:14px}.shared-h h1{margin:2px 0 6px;font-size:30px}

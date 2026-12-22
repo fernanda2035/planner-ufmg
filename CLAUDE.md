@@ -17,6 +17,11 @@ Interface em português do Brasil, pensada para celular primeiro.
   - `rules.ts` integralização, NSG, notas/parciais, pré-requisitos, regra de distância de períodos,
     análise de grade, deslocamento, rotina, projeção até a formatura.
   - `ics.ts` calendário iCalendar; `state.ts` histórico do SIGA e normalização do estado.
+  - `fluxo.ts` fluxograma (situação de cada obrigatória, o que pede e o que destrava).
+  - `magico.ts` modo mágico da Grade (busca limitada das melhores combinações de turmas).
+  - `estudo.ts` cronômetro de estudos (assuntos, sessões, semana, dias seguidos).
+  - `share.ts` grade compartilhável: a semana vai no próprio link (`#ver=…`), só código,
+    turma e horário; o link recebido é validado (é texto de terceiros).
   - `parsers/` leitura dos PDFs do SIGA (mapa de ofertas e histórico) com pdf.js.
 - `src/App.tsx` — casca: login, sincronização e navegação (barra de baixo no celular, lateral no
   computador; abas pelo hash da URL). Cada aba fica em `src/views/` (menus em `views/nav.ts`).

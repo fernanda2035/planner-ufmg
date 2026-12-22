@@ -7,6 +7,7 @@ import type { Attempt, State } from '../domain/types';
 import WeekBoard, { Key, groupColor, type Blk } from './WeekBoard';
 import { clearOffers, loadOffers, offerSemesters, saveOffers } from '../offers-db';
 import Magico from './Magico';
+import { shareGrade, shareUrl } from '../domain/share';
 
 type P = { S: State; change: (fn: (d: State) => void) => void };
 type Prog = { k: number; nf: number; name: string; n: number; t: number };
@@ -120,7 +121,7 @@ export default function Grade({ S, change }: P) {
           {A.alerts.length ? A.alerts.map(([k, t], n) => <div key={n} className={'alert ' + (k === 'warn' ? 'warn' : '')}>{t}</div>)
             : A.items.length > 0 && <p className="sm" style={{ color: 'var(--grn-t)' }}>Nenhum alerta nesta grade.</p>}
           <div className="card">
-            <b>Na grade</b>
+            <div className="row between"><b>Na grade</b>{A.items.length > 0 && <ShareButton S={S} sem={sem} />}</div>
             {!A.items.length && <p className="sm mut">Nada planejado para {sem}.</p>}
             {A.items.map((a) => <GradeItem key={a.id} a={a} clash={A.clash.has(a.id)} change={change} />)}
           </div>
@@ -174,4 +175,18 @@ function Week({ A }: { A: ReturnType<typeof analyse> }) {
   });
   return <WeekBoard days={[1, 2, 3, 4, 5, 6]} blocks={blocks} legend={<>
     <Key color="var(--blue)">obrigatória</Key><Key color="var(--amb)">optativa</Key><Key color="var(--grn)">complementar</Key><Key color="var(--red)">choque</Key></>} />;
+}
+
+/** Gera o link da semana (só disciplinas, turmas e horários) e abre o compartilhar do celular. */
+function ShareButton({ S, sem }: { S: State; sem: string }) {
+  const [msg, setMsg] = useState('');
+  const go = async () => {
+    const url = shareUrl(location.origin, shareGrade(S, sem));
+    try {
+      if (navigator.share) { await navigator.share({ title: `Minha grade de ${sem}`, url }); return; }
+      await navigator.clipboard.writeText(url); setMsg('Link copiado!');
+    } catch (e) { if ((e as Error).name !== 'AbortError') { prompt('Copie o link:', url); } }
+    setTimeout(() => setMsg(''), 2500);
+  };
+  return <span className="row" style={{ gap: 6 }}>{msg && <span className="sm" style={{ color: 'var(--grn-t)' }}>{msg}</span>}<button className="sm" onClick={go}>Compartilhar</button></span>;
 }
