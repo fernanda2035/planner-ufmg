@@ -245,3 +245,11 @@ a.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:
 .fk.fn-ap{background:var(--grn);border-color:var(--grn)}.fk.fn-cur{background:var(--blue);border-color:var(--blue)}
 .fk.fn-pl,.fk.fn-quase{border:2px dashed var(--blue);background:var(--blue-soft)}.fk.fn-livre{border-color:var(--blue);background:var(--surface)}
 .fk.fn-trancada{background:var(--track);border-color:var(--track)}
+/* ===== Modo mágico ===== */
+.magic-cta{display:grid;gap:12px;background:linear-gradient(135deg,var(--blue-soft),var(--surface) 70%)}
+.magic-cta p{margin:4px 0 0}
+.magic-days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.magic-days span{text-align:center;padding:6px 0;border-radius:10px;background:var(--surface-2);color:var(--mut);font-size:13px;font-weight:700}
+.magic-days span.on{background:var(--blue);color:#fff}
+.magic-opt{background:var(--surface-2);box-shadow:none}
+.magic-opt .magic-days span{background:var(--surface)}.magic-opt .magic-days span.on{background:var(--blue)}

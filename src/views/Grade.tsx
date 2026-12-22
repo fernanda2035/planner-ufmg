@@ -6,6 +6,7 @@ import { DIAS, analyse, info, isApproved, prereqStatus } from '../domain/rules';
 import type { Attempt, State } from '../domain/types';
 import WeekBoard, { Key, groupColor, type Blk } from './WeekBoard';
 import { clearOffers, loadOffers, offerSemesters, saveOffers } from '../offers-db';
+import Magico from './Magico';
 
 type P = { S: State; change: (fn: (d: State) => void) => void };
 type Prog = { k: number; nf: number; name: string; n: number; t: number };
@@ -19,6 +20,7 @@ export default function Grade({ S, change }: P) {
   const [offers, setOffers] = useState<Offer[]>([]);
   const [prog, setProg] = useState<Prog | null>(null);
   const [msg, setMsg] = useState('');
+  const [magic, setMagic] = useState(false);
   const [f, setF] = useState<OfferFilter>({ q: '', curriculo: true, pendentes: true, noite: false });
 
   useEffect(() => { offerSemesters().then(setStored).catch(() => setStored([])); }, []);
@@ -87,6 +89,12 @@ export default function Grade({ S, change }: P) {
               }}>Apagar mapas</button>}</div>
           </div>
 
+          <div className="card magic-cta">
+            <div><b>✨ Modo mágico</b><p className="sm mut">Monto as 3 melhores grades pra você: menos dias, sem choque, respeitando a rotina.</p></div>
+            <button className="pri" disabled={!offers.length} onClick={() => setMagic(true)}>Montar pra mim</button>
+            {!offers.length && <span className="sm mut">Envie os mapas de oferta primeiro.</span>}
+          </div>
+
           <div className="card stack">
             <input type="search" placeholder="Buscar por código ou nome" value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} aria-label="Buscar turma" />
             <div className="row">
@@ -118,6 +126,7 @@ export default function Grade({ S, change }: P) {
           </div>
         </div>
       </div>
+      {magic && <Magico S={S} change={change} sem={sem} offers={offers} onClose={() => setMagic(false)} />}
     </section>
   );
 }
