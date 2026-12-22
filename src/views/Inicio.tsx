@@ -3,6 +3,7 @@ import { todayYmd } from '../domain/concursos';
 import { concursoFocus, inDays, semesterCards, type Countdown, type SubjectCard } from '../domain/inicio';
 import { integration, livesUsed, nsgOverall } from '../domain/rules';
 import { fmtDur, studyStreak, topicName, weekStudy } from '../domain/estudo';
+import { upcomingPrazos } from '../domain/prazos';
 import { Empty, Icon, Ring, fx } from '../ui';
 import Painel from './Painel';
 import Semana from './Semana';
@@ -30,6 +31,8 @@ export default function Inicio({ S, change }: P) {
           ? <ul className="subj-row">{cards.map((c) => <SubjectTile key={c.a.id} c={c} />)}</ul>
           : <div className="card"><Empty title="Nenhuma matéria neste semestre" action={<a className="btn pri" href="#mais">Importar histórico do SIGA</a>}>Importe o histórico ou planeje matérias no Currículo.</Empty></div>}
       </section>
+
+      <Prazos S={S} today={today} />
 
       <EstudoMini S={S} today={today} />
 
@@ -117,5 +120,24 @@ function EstudoMini({ S, today }: Pick<P, 'S'> & { today: string }) {
       </span>
       <Icon name="chevron" />
     </a>
+  );
+}
+
+/** Próximas provas e entregas (3 semanas). */
+function Prazos({ S, today }: Pick<P, 'S'> & { today: string }) {
+  const list = upcomingPrazos(S, today, 21).slice(0, 5);
+  return (
+    <section aria-labelledby="prz-t">
+      <div className="sec-h"><h2 id="prz-t">Provas e entregas</h2><a href="#materias" className="sec-link">Editar</a></div>
+      <div className="card">
+        {list.length ? <ul className="prazos">{list.map((p) => (
+          <li key={p.key} className={p.days <= 1 ? 'soon' : ''}>
+            <span className="prz-ico" aria-hidden="true">{p.kind === 'prova' ? '📝' : '📌'}</span>
+            <span><b>{p.c}</b> {p.label}<span className="sm mut" style={{ display: 'block' }}>{p.kind === 'prova' ? 'Prova' : 'Entrega'} · {dataBR(p.date)}{p.hr ? ` às ${p.hr}` : ''}</span></span>
+            <span className={'chip' + (p.days <= 1 ? ' chip-warn' : '')}>{inDays(p.days)}</span>
+          </li>))}</ul>
+          : <p className="sm mut" style={{ margin: 0 }}>Nada nas próximas 3 semanas. Coloque a data das provas e entregas em Matérias para aparecerem aqui e virarem lembrete no Google Agenda.</p>}
+      </div>
+    </section>
   );
 }

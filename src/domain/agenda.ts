@@ -6,6 +6,7 @@
  */
 import { allDates, DATE_LABEL } from './concursos';
 import { currentSem } from './routine';
+import { prazosOf, reminderMinutes, semPrazos } from './prazos';
 import { info, routineSlots, semItems, toMin } from './rules';
 import { ROUTINE_LABEL, type RoutineType, type State, type Weekday } from './types';
 
@@ -45,7 +46,7 @@ export interface WeekItem {
   label: string; sub?: string; title: string;
   src: 'aula' | 'rotina'; g?: number; rt?: RoutineType;
 }
-export interface DayItem { key: string; date: string; label: string; src: 'tarefa' | 'concurso'; done?: boolean }
+export interface DayItem { key: string; date: string; label: string; src: 'tarefa' | 'prova' | 'concurso'; done?: boolean }
 export interface WeekView { monday: string; dates: string[]; timed: WeekItem[]; allDay: DayItem[]; sems: string[]; undated: boolean }
 
 export function weekView(S: State, monday: string): WeekView {
@@ -73,9 +74,9 @@ export function weekView(S: State, monday: string): WeekView {
     });
   }
   const inWeek = (x: string) => x >= dates[0] && x <= dates[6];
-  for (const a of S.at) a.it.forEach((x, k) => {
-    if (x.d && inWeek(x.d)) allDay.push({ key: `t${a.id}-${k}`, date: x.d, label: `${a.c}: ${x.t}`, src: 'tarefa', done: x.ok });
-  });
+  for (const p of prazosOf(S.at)) if (inWeek(p.date)) {
+    allDay.push({ key: p.key, date: p.date, label: `${p.c}: ${p.label}${p.hr ? ' ' + p.hr : ''}`, src: p.kind === 'prova' ? 'prova' : 'tarefa', done: p.done });
+  }
   for (const x of allDates(S, monday)) if (inWeek(x.date)) {
     const name = [x.c.org, x.c.cargo].filter(Boolean).join(' · ') || 'Concurso';
     allDay.push({ key: `c${x.c.id}-${x.k}`, date: x.date, label: `${x.label}: ${name}`, src: 'concurso' });
@@ -86,7 +87,10 @@ export function weekView(S: State, monday: string): WeekView {
 
 /* ---------- agenda do semestre para o Google ---------- */
 type GDate = { dateTime: string; timeZone: string } | { date: string };
-export interface GEvent { summary: string; start: GDate; end: GDate; recurrence?: string[]; location?: string; description?: string }
+export interface GReminders { useDefault: false; overrides: { method: 'popup'; minutes: number }[] }
+export interface GEvent { summary: string; start: GDate; end: GDate; recurrence?: string[]; location?: string; description?: string; reminders?: GReminders }
+const reminders = (mins: number[]): { reminders?: GReminders } =>
+  mins.length ? { reminders: { useDefault: false, overrides: mins.slice(0, 5).map((minutes) => ({ method: 'popup' as const, minutes })) } } : {};
 
 /** O semestre está pronto para virar agenda: tem início, fim e alguma aula com horário. */
 export function semesterReady(S: State, sem: string): string | null {
@@ -114,16 +118,25 @@ export function googleEvents(S: State, sem: string): GEvent[] {
       recurrence: [`RRULE:FREQ=WEEKLY;BYDAY=${[...days].sort().map((x) => BY[x]).join(',')};UNTIL=${untilUtc(fim)}`],
       ...(location ? { location } : {}), ...(description ? { description } : {}) });
   };
-  const day = (date: string, summary: string) => out.push({ summary, start: { date }, end: { date: addDays(date, 1) } });
+  const day = (date: string, summary: string, rem: number[] = []) => out.push({ summary, start: { date }, end: { date: addDays(date, 1) }, ...reminders(rem) });
+  const allDayRem = reminderMinutes(S.cfg);
 
   const items = semItems(S, sem);
   if (cal.a !== false) items.forEach((a) => (a.h || []).forEach((h) =>
     weekly([h.d], h.i, h.f, `${a.c} ${info(a).t}`, `UFMG ${a.campus || 'Pampulha'}`, a.tu ? `Turma ${a.tu}` : undefined)));
   if (cal.r !== false) S.rot.filter((b) => b.d.length).forEach((b) => weekly(b.d, b.i, b.f, b.n, b.l || undefined, ROUTINE_LABEL[b.t]));
-  if (cal.t !== false) items.forEach((a) => a.it.forEach((x) => { if (x.d && x.d >= ini && x.d <= fim) day(x.d, `${a.c}: ${x.t}`); }));
+  if (cal.t !== false) for (const p of semPrazos(S, sem)) {
+    if (p.date < ini || p.date > fim) continue;
+    const summary = `${p.kind === 'prova' ? '📝 ' : ''}${p.c}: ${p.label}`;
+    if (p.hr) {
+      const end = Math.min(toMin(p.hr) + 120, 23 * 60 + 59), hh = `${String(Math.floor(end / 60)).padStart(2, '0')}:${String(end % 60).padStart(2, '0')}`;
+      out.push({ summary, start: { dateTime: `${p.date}T${p.hr}:00`, timeZone: TZ }, end: { dateTime: `${p.date}T${hh}:00`, timeZone: TZ },
+        description: p.title, ...reminders(reminderMinutes(S.cfg, p.hr)) });
+    } else day(p.date, summary, allDayRem);
+  }
   for (const x of allDates(S, ini)) if (x.date >= ini && x.date <= fim) {
     const name = [x.c.org, x.c.cargo].filter(Boolean).join(' · ') || 'Concurso';
-    day(x.date, `${DATE_LABEL[x.k]}: ${name}`);
+    day(x.date, `${DATE_LABEL[x.k]}: ${name}`, allDayRem);
   }
   return out;
 }

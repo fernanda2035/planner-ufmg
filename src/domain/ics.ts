@@ -1,4 +1,5 @@
 import { allDates, concursoIcsEvents } from './concursos';
+import { reminderMinutes, semPrazos } from './prazos';
 import { info, semItems, toMin } from './rules';
 import { ROUTINE_LABEL, type State, type Weekday } from './types';
 
@@ -54,10 +55,21 @@ function semesterEvents(S: State, sem: string, stamp: string, L: string[]) {
     ev(`${sk}-${a.id}-${k}`, [h.d], h.i, h.f, `${a.c} ${info(a).t}`, `UFMG ${a.campus || 'Pampulha'}`, `Turma ${a.tu || ''}`)));
   // bloco sem dia geraria BYDAY vazio, que o Google recusa
   if (cal.r !== false) S.rot.filter((b) => b.d.length).forEach((b) => ev(`${sk}-rot-${b.id}`, b.d, b.i, b.f, b.n, b.l, ROUTINE_LABEL[b.t]));
-  if (cal.t !== false) items.forEach((a) => a.it.forEach((x, k) => {
-    if (!x.d) return;
-    const n = new Date(x.d + 'T12:00:00'); n.setDate(n.getDate() + 1);
-    L.push('BEGIN:VEVENT', `UID:${a.id}-t${k}@planner-ufmg`, 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + x.d.replace(/-/g, ''),
-      'DTEND;VALUE=DATE:' + ymd(n), 'SUMMARY:' + tx(`${a.c}: ${x.t}`), 'END:VEVENT');
-  }));
+  // Provas e entregas com lembrete (VALARM). UID das entregas mantém o formato antigo.
+  if (cal.t !== false) for (const p of semPrazos(S, sem)) {
+    const uid = p.kind === 'entrega' ? `${p.a.id}-t${p.key.split('-').pop()}` : `${p.a.id}-p${p.key.split('-').pop()}`;
+    const sum = `${p.c}: ${p.kind === 'prova' ? 'Prova · ' : ''}${p.label}`;
+    L.push('BEGIN:VEVENT', `UID:${uid}@planner-ufmg`, 'DTSTAMP:' + stamp);
+    if (p.hr) {
+      const end = Math.min(toMin(p.hr) + 120, 23 * 60 + 59);
+      L.push(`DTSTART;TZID=America/Sao_Paulo:${p.date.replace(/-/g, '')}T${hm(p.hr)}`,
+        `DTEND;TZID=America/Sao_Paulo:${p.date.replace(/-/g, '')}T${p2(Math.floor(end / 60))}${p2(end % 60)}00`);
+    } else {
+      const n = new Date(p.date + 'T12:00:00'); n.setDate(n.getDate() + 1);
+      L.push('DTSTART;VALUE=DATE:' + p.date.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + ymd(n));
+    }
+    L.push('SUMMARY:' + tx(sum));
+    for (const m of reminderMinutes(S.cfg, p.hr)) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + tx(sum), `TRIGGER:-PT${m}M`, 'END:VALARM');
+    L.push('END:VEVENT');
+  }
 }

@@ -59,13 +59,22 @@ export default function Publicar({ S, change, session, sem, setSem }: P) {
       {notReady
         ? <p className="alert warn sm" style={{ margin: 0 }}>{notReady}</p>
         : <>
-            <p className="sm" style={{ margin: 0 }}>Vai criar a agenda <b>“UFMG {sem}”</b> com {n.semanais} {n.semanais === 1 ? 'evento semanal' : 'eventos semanais'} (aulas e rotina) e {n.dias} {n.dias === 1 ? 'data' : 'datas'} (tarefas e concursos), de {fmt(S.cal[sem].ini!)} a {fmt(S.cal[sem].fim!)}.</p>
+            <p className="sm" style={{ margin: 0 }}>Vai criar a agenda <b>“UFMG {sem}”</b> com {n.semanais} {n.semanais === 1 ? 'evento semanal' : 'eventos semanais'} (aulas e rotina) e {n.dias} {n.dias === 1 ? 'data' : 'datas'} (provas, entregas e concursos), de {fmt(S.cal[sem].ini!)} a {fmt(S.cal[sem].fim!)}.</p>
             <p className="sm" style={{ margin: 0 }}>
               {!pub ? <span className="chip">Ainda não está no Google</span>
                 : changed ? <span className="chip chip-warn">Há mudanças desde {when(pub.at)}</span>
                 : <span className="chip chip-ok">Publicada em {when(pub.at)}, em dia</span>}
             </p>
           </>}
+
+      <div className="stack lemb">
+        <b className="sm">Lembretes de provas, entregas e concursos</b>
+        <label className="row sm">Na véspera às
+          <input type="time" value={S.cfg.lv} aria-label="Hora do lembrete na véspera" onChange={(e) => change((d) => { d.cfg.lv = e.target.value; })} />
+          {S.cfg.lv && <button className="sm" onClick={() => change((d) => { d.cfg.lv = ''; })}>Sem lembrete</button>}</label>
+        <label className="row sm"><input type="checkbox" checked={S.cfg.ld} onChange={(e) => change((d) => { d.cfg.ld = e.target.checked; })} />No dia da prova com horário, às 7h (ou 1h antes, se for cedo)</label>
+        <p className="sm mut" style={{ margin: 0 }}>Quem avisa no celular é o app do Google Agenda (com notificações ligadas). Mudou provas ou lembretes? Atualize a agenda.</p>
+      </div>
 
       {busy && (
         <div aria-live="polite">

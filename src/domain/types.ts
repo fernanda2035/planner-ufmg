@@ -28,7 +28,8 @@ export interface Course {
 
 export interface Group { id: number; nome: string; min_h: number; max_h: number }
 
-export interface Assessment { nm: string; v: number | ''; n: number | '' }
+/** Avaliação. `d` = data (AAAA-MM-DD) e `hr` = hora (HH:MM), opcionais, para lembretes. */
+export interface Assessment { nm: string; v: number | ''; n: number | ''; d?: string; hr?: string }
 export interface Task { t: string; d: string; ok: boolean }
 
 /** Uma tentativa de cursar (ou aproveitar) uma atividade num semestre. */
@@ -58,6 +59,8 @@ export interface Settings {
   sono: number; trab: number; dias: number; minhas: number; estudo: number;
   cp: number; cc: number; pc: number; // minutos: casa↔Pampulha, casa↔Centro, Pampulha↔Centro
   corte: number; vidas: number;
+  /** Lembretes no Google Agenda: hora na véspera ('' = sem) e às 7h do dia da prova com horário. */
+  lv: string; ld: boolean;
 }
 
 export interface SemesterCalendar {
@@ -131,6 +134,7 @@ export const DEFAULT_SETTINGS: Settings = {
   alvo: 300, max: 420, coord: false, span: 3,
   sono: 7, trab: 8, dias: 5, minhas: 3, estudo: 1,
   cp: 35, cc: 55, pc: 40, corte: 50, vidas: 3,
+  lv: '19:00', ld: true,
 };
 
 export function emptyState(): State {

@@ -61,7 +61,7 @@ export default function Semana({ S }: { S: State }) {
         <ul className="semana-dia">
           {W.allDay.map((x) => (
             <li key={x.key} className={x.done ? 'done' : ''}>
-              <span className="dot" style={{ background: x.src === 'concurso' ? 'var(--red)' : 'var(--ink)' }} aria-hidden="true" />
+              <span className="dot" style={{ background: x.src === 'concurso' ? 'var(--red)' : x.src === 'prova' ? 'var(--amb)' : 'var(--ink)' }} aria-hidden="true" />
               <b>{DIAS[weekdayOf(x.date)]} {+x.date.slice(8)}</b> {x.label}
             </li>))}
         </ul>)}
