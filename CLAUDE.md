@@ -20,6 +20,9 @@ Interface em português do Brasil, pensada para celular primeiro.
   - `fluxo.ts` fluxograma (situação de cada obrigatória, o que pede e o que destrava).
   - `magico.ts` modo mágico da Grade (busca limitada das melhores combinações de turmas).
   - `estudo.ts` cronômetro de estudos (assuntos, sessões, semana, dias seguidos).
+  - `prazos.ts` provas e entregas com data (Início, lembretes no Google Agenda e no `.ics`).
+  - `edital.ts` edital verticalizado do Perito PCMG (`src/data/edital-pcmg-perito-2024.json`, Anexo I do
+    Edital 03/2024), revisões 1/7/30 dias (só lembrete), questões feitas/certas e "o que estudar agora".
   - `share.ts` grade compartilhável: a semana vai no próprio link (`#ver=…`), só código,
     turma e horário; o link recebido é validado (é texto de terceiros).
   - `parsers/` leitura dos PDFs do SIGA (mapa de ofertas e histórico) com pdf.js.

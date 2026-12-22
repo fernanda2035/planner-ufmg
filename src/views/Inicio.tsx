@@ -5,6 +5,7 @@ import { integration, livesUsed, nsgOverall } from '../domain/rules';
 import { fmtDur, studyStreak, topicName, weekStudy } from '../domain/estudo';
 import { upcomingPrazos } from '../domain/prazos';
 import { Empty, Icon, Ring, fx } from '../ui';
+import { Agora } from './Edital';
 import Painel from './Painel';
 import Semana from './Semana';
 import type { P } from './types';
@@ -33,6 +34,11 @@ export default function Inicio({ S, change }: P) {
       </section>
 
       <Prazos S={S} today={today} />
+
+      <section aria-labelledby="agora-t">
+        <div className="sec-h"><h2 id="agora-t">O que estudar agora</h2><a href="#estudar" className="sec-link">Edital</a></div>
+        <div className="card"><Agora S={S} change={change} today={today} compact /></div>
+      </section>
 
       <EstudoMini S={S} today={today} />
 

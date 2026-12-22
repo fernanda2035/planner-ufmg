@@ -1,0 +1,57 @@
+{
+  "id": "pcmg-perito-2024",
+  "nome": "Perito Criminal PCMG — Área II",
+  "edital": "Edital nº 03/2024 (Acadepol/FGV), Anexo I",
+  "fonte": "https://conhecimento.fgv.br/concursos/pcmg24",
+  "aviso": "Resumo dos tópicos do Anexo I do edital de 2024. Quando sair o edital novo, confira se mudou.",
+  "disc": [
+    { "id": "port", "n": "Língua Portuguesa", "mod": "Básicos", "q": 10, "t": [
+      "Interpretação e tipos textuais", "Coerência e coesão", "Redação oficial (ofício, memorando, relatório, parecer)",
+      "Intertextualidade e vozes do discurso", "Semântica e figuras de linguagem", "Pontuação",
+      "Sintaxe: termos, coordenação e subordinação", "Concordância e regência" ] },
+    { "id": "rlm", "n": "Raciocínio Lógico-Matemático", "mod": "Básicos", "q": 10, "t": [
+      "Proposições, conectivos e equivalências", "Quantificadores e predicados", "Conjuntos e diagramas",
+      "Porcentagem, juros e proporcionalidade", "Medidas", "Estruturas lógicas e dedução", "Gráficos e tabelas",
+      "Contagem e probabilidade", "Geometria básica e plano cartesiano", "Estatística: média, moda, mediana, desvio" ] },
+    { "id": "infob", "n": "Informática Básica", "mod": "Básicos", "q": 5, "t": [
+      "Hardware, periféricos e armazenamento", "Windows 10 e Linux: arquivos e permissões", "Redes: TCP/IP, DNS, DHCP, equipamentos",
+      "Internet, navegador, cookies e proxy; Marco Civil", "Correio eletrônico e PGP", "Office e LibreOffice (texto, planilha, apresentação)",
+      "Segurança: malware, golpes, backup, LGPD", "Certificação digital e ICP-Brasil", "Software livre e licenças" ] },
+    { "id": "lopc", "n": "Lei Orgânica da PCMG", "mod": "Básicos", "q": 5, "t": [
+      "Lei 5.406/1969: regime disciplinar", "Lei 5.406/1969: penalidades e processo administrativo",
+      "LC 129/2013: organização e estrutura", "LC 129/2013: estatuto, direitos e regime de trabalho",
+      "LC 129/2013: carreiras, ingresso e estágio probatório" ] },
+    { "id": "const", "n": "Direito Constitucional e Direitos Humanos", "mod": "Básicos", "q": 5, "t": [
+      "Princípios fundamentais", "Direitos e garantias (individuais, coletivos, sociais)", "Organização do Estado e funções essenciais à Justiça",
+      "Defesa do Estado e das instituições", "Teoria geral e história dos direitos humanos", "Sistemas global e interamericano; tratados",
+      "Grupos vulneráveis e políticas de direitos humanos", "Segurança pública e direitos humanos" ] },
+    { "id": "penal", "n": "Direito Penal, Processual Penal e Legislação", "mod": "Básicos", "q": 5, "t": [
+      "Princípios e aplicação da lei penal", "Teoria do crime (fato típico, ilicitude, culpabilidade)", "Concurso de pessoas e de crimes; penas",
+      "Crimes em espécie", "Inquérito policial", "Provas, busca e apreensão; local de crime", "Prisões e medidas cautelares",
+      "Legislação especial (LEP, hediondos, drogas, Maria da Penha, armas…)", "Abuso de autoridade e Pacote Anticrime" ] },
+    { "id": "medleg", "n": "Noções de Medicina Legal", "mod": "Específicos básicos", "q": 5, "t": [
+      "Perícias, peritos e documentos médico-legais", "Identidade e identificação", "Traumatologia (energias mecânicas, físicas, químicas)",
+      "Asfixias", "Tanatologia", "Sexologia médico-legal", "Psicopatologia e imputabilidade" ] },
+    { "id": "crim", "n": "Noções de Criminalística", "mod": "Específicos básicos", "q": 5, "t": [
+      "Conceito, objetivos e áreas da criminalística", "Prova: conceito, tipos e formas", "Corpo de delito",
+      "Locais de crime: classificação e preservação", "Vestígios e indícios", "Modalidades de perícia" ] },
+    { "id": "bio", "n": "Biologia", "mod": "Específicos avançados", "q": 5, "t": [
+      "Moléculas e biologia celular", "Histologia", "Anatomia e fisiologia humana", "Genética e biotecnologia", "Evolução e taxonomia",
+      "Vírus, bactérias, protozoários e fungos", "Animais e plantas", "Ecologia" ] },
+    { "id": "fis", "n": "Física", "mod": "Específicos avançados", "q": 5, "t": [
+      "Cinemática", "Dinâmica e equilíbrio", "Ondas e ótica", "Hidrostática, energia e Bernoulli", "Termodinâmica",
+      "Eletricidade e magnetismo", "Física moderna e nuclear", "Medição e incertezas" ] },
+    { "id": "info", "n": "Informática (específica)", "mod": "Específicos avançados", "q": 20, "t": [
+      "Arquitetura, processadores e virtualização", "RAID, SAN/NAS e recuperação de arquivos apagados",
+      "Programação e orientação a objetos", "SQL", "Compiladores, ligadores e interpretadores",
+      "Desenvolvimento web; Java, PHP, Python, C#, JavaScript", "Shell script e expressões regulares; HTML, XML, JSON, CSS",
+      "Estruturas de dados, busca e ordenação", "Complexidade de algoritmos",
+      "Redes: topologias, equipamentos, OSI e TCP/IP", "Redes sem fio, 802.1x, Bluetooth, NAT e VPN, nuvem",
+      "ISO 27001/27002/27701 e LGPD", "Ataques, engenharia social e autenticação", "Desenvolvimento seguro (SDL, CLASP)",
+      "Firewall, IDS/IPS, sniffers e análise de tráfego", "Malware: vírus, backdoors, keyloggers, worms",
+      "Criptografia: simétrica, assimétrica, RSA, AES, Diffie-Hellman", "Hashes e colisões; certificação digital",
+      "Windows: servidores, usuários, logs e registro", "Linux: usuários, serviços e logs",
+      "Sistemas de arquivos (NTFS, FAT, EXT, HFS, ISO9660, UDF)", "Ferramentas forenses (Volatility, FTK Imager, SIFT, Autopsy, dd)",
+      "Android e iOS", "COBIT 2019, ITIL v4 e PMBOK 7" ] }
+  ]
+}

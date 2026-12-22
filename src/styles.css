@@ -289,3 +289,19 @@ details.card>summary{cursor:pointer;min-height:44px;display:flex;align-items:cen
 .prz-ico{font-size:20px}
 .lemb{padding:12px;border-radius:14px;background:var(--surface-2)}
 .lemb input[type=time]{min-height:44px}
+
+/* Edital e "o que estudar agora" */
+.agora{list-style:none;margin:0;padding:0}
+.agora li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0}
+.agora li+li{border-top:1px solid var(--line)}
+.agora button{min-height:44px;white-space:nowrap}
+.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ed-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ed-sum>span{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:14px;background:var(--surface-2)}
+.ed-sum b{font-size:22px;line-height:1.1}
+.ed-row{grid-template-columns:40px minmax(0,1fr) auto}
+.ed-q{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue-soft);color:var(--blue-t);font-weight:800;font-size:14px}
+.ed-top{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;min-height:48px;padding:4px 0;border-top:1px solid var(--line);cursor:pointer}
+.ed-top input{width:22px;height:22px;justify-self:center}
+.ed-row .progress,.ed-top .sm{display:block}
+.ed-row .progress{width:100%}

@@ -116,7 +116,12 @@ export interface Estudo {
   run?: { t: string; ini: number };
   /** Meta da semana em minutos. */
   meta: number;
+  /** Edital: tópico ("disciplina:índice") → último dia estudado e revisões feitas (0 a 3). */
+  ed: Record<string, { d: string; n: number }>;
+  /** Questões resolvidas por disciplina do edital. */
+  q: QuestionLog[];
 }
+export interface QuestionLog { id: string; dc: string; dia: string; f: number; c: number }
 
 export interface State {
   v: number; upd: number; seq: number;
@@ -138,7 +143,7 @@ export const DEFAULT_SETTINGS: Settings = {
 };
 
 export function emptyState(): State {
-  return { v: 1, upd: 0, seq: 0, at: [], siga: {}, rot: [], cal: {}, cfg: { ...DEFAULT_SETTINGS }, conc: [], fut: defaultFuturo(), est: { temas: [], ses: [], meta: 600 } };
+  return { v: 1, upd: 0, seq: 0, at: [], siga: {}, rot: [], cal: {}, cfg: { ...DEFAULT_SETTINGS }, conc: [], fut: defaultFuturo(), est: { temas: [], ses: [], meta: 600, ed: {}, q: [] } };
 }
 
 /**

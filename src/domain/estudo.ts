@@ -1,4 +1,5 @@
 import { COURSES } from './curriculum';
+import edital from '../data/edital-pcmg-perito-2024.json';
 import { addDays, weekStart, ymd } from './agenda';
 import { currentSem } from './routine';
 import { info, semItems } from './rules';
@@ -25,10 +26,11 @@ export function topicName(S: State, id: string): string {
     const c = id.slice(5);
     return COURSES[c]?.nome ?? S.at.find((a) => a.c === c)?.t ?? c;
   }
+  if (id.startsWith('ed:')) return edital.disc.find((d) => 'ed:' + d.id === id)?.n ?? 'Edital';
   return S.est.temas.find((t) => t.id === id)?.n ?? 'Assunto apagado';
 }
 export const topicCat = (S: State, id: string): StudyCat =>
-  id.startsWith('ufmg:') ? 'ufmg' : S.est.temas.find((t) => t.id === id)?.cat ?? 'fora';
+  id.startsWith('ufmg:') ? 'ufmg' : id.startsWith('ed:') ? 'conc' : S.est.temas.find((t) => t.id === id)?.cat ?? 'fora';
 
 /** Cadastra um assunto. Nome repetido (sem diferença de maiúsculas) reaproveita o existente. */
 export function addTopic(S: State, n: string, cat: StudyCat): StudyTopic | null {

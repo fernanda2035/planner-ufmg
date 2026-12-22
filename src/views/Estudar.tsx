@@ -5,6 +5,7 @@ import {
 } from '../domain/estudo';
 import { STUDY_CAT, type StudyCat } from '../domain/types';
 import { Empty, Ring, Trem } from '../ui';
+import Edital from './Edital';
 import type { P } from './types';
 
 const CAT_COLOR: Record<StudyCat, string> = { ufmg: 'var(--blue)', conc: 'var(--red)', idioma: 'var(--grn)', fora: 'var(--amb)' };
@@ -39,6 +40,7 @@ export default function Estudar({ S, change }: P) {
           <NewTopic S={S} change={change} />
         </div>)}
 
+      <Edital S={S} change={change} today={today} />
       <Week S={S} change={change} today={today} />
       <Manual S={S} change={change} today={today} />
       <Recent S={S} change={change} />

@@ -41,6 +41,7 @@ export function normalize(raw: unknown): State {
     est: {
       ...base.est, ...(s.est || {}),
       temas: Array.isArray(s.est?.temas) ? s.est!.temas : [], ses: Array.isArray(s.est?.ses) ? s.est!.ses : [],
+      ed: s.est?.ed && typeof s.est.ed === 'object' ? s.est.ed : {}, q: Array.isArray(s.est?.q) ? s.est!.q : [],
     },
   };
 }

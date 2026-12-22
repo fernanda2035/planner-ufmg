@@ -88,7 +88,7 @@ describe('cronômetro de estudos', () => {
 
   it('estado antigo sem estudo ganha os campos', () => {
     const S = normalize({ v: 1, at: [] });
-    expect(S.est).toEqual({ temas: [], ses: [], meta: 600 });
-    expect(normalize({ est: { meta: 300 } }).est).toEqual({ temas: [], ses: [], meta: 300 });
+    expect(S.est).toEqual({ temas: [], ses: [], meta: 600, ed: {}, q: [] });
+    expect(normalize({ est: { meta: 300 } }).est).toEqual({ temas: [], ses: [], meta: 300, ed: {}, q: [] });
   });
 });
