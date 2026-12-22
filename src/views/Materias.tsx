@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { GROUPS } from '../domain/curriculum';
+import { absenceLimit } from '../domain/inicio';
 import { allSemesters, finalGrade, gradeStat, info, nsg } from '../domain/rules';
 import { STATUS_LABEL, type Attempt, type Status } from '../domain/types';
 import { fx, num } from '../ui';
@@ -22,8 +23,7 @@ export default function Materias({ S, change }: P) {
 function MateriaCard({ a, change }: { a: Attempt; change: P['change'] }) {
   const i = info(a), g = gradeStat(a), f = finalGrade(a);
   const upd = (fn: (x: Attempt) => void) => change((d) => { const x = d.at.find((y) => y.id === a.id); if (x) fn(x); });
-  const dur = a.h?.length ? a.h.reduce((s, x) => s + (+x.f.slice(0, 2) * 60 + +x.f.slice(3)) - (+x.i.slice(0, 2) * 60 + +x.i.slice(3)), 0) / a.h.length / 60 : 100 / 60;
-  const lim = Math.floor((i.ch * 0.25) / dur);
+  const lim = absenceLimit(a);
   return (
     <div className="card stack">
       <div><b>{a.c}</b> {i.t}

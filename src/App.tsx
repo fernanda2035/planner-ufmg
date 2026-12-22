@@ -7,8 +7,7 @@ import { pendingPublish, setGoogleToken } from './gcal';
 import { loadLocal, loadRemote, saveLocal, saveRemote, supabase } from './storage';
 import { Icon } from './ui';
 import Landing from './views/Landing';
-import Semana from './views/Semana';
-import Painel from './views/Painel';
+import Inicio from './views/Inicio';
 import Materias from './views/Materias';
 import Estudar from './views/Estudar';
 import Grade from './views/Grade';
@@ -135,7 +134,7 @@ export default function App() {
           <a href="#mais" className={'syncdot ' + kind} title={sync}><i aria-hidden="true" /><span className="sr">{sync}</span><span className="syncdot-t">{SYNC_SHORT[kind]}</span></a>
         </header>
         <main id="conteudo">
-          {tab === 'painel' && <><Semana S={S} /><Painel S={S} change={change} /></>}
+          {tab === 'painel' && <Inicio S={S} change={change} />}
           {tab === 'materias' && <Materias S={S} change={change} />}
           {tab === 'estudar' && <Estudar />}
           {tab === 'grade' && <Grade S={S} change={change} />}
